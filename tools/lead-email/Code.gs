@@ -5,7 +5,7 @@
  */
 var TO = 'guygoresh20@gmail.com';
 var TZ = 'America/Los_Angeles';
-var LOGO = 'https://guygoresh.com/img/email/wordmark-ivory.png';
+var LOGO = 'https://cdn.jsdelivr.net/gh/guygoresh20-prog/guygoresh-website@main/img/email/wordmark-ivory.png';
 
 function doPost(e) {
   var p = (e && e.parameter) || {};
@@ -77,7 +77,7 @@ function buildEmail(p, now) {
   var subject = 'New inquiry · ' + clean_(p.name) + ' · ' + dateShort + (clean_(p.city) ? ' · ' + clean_(p.city) : '');
 
   var C = { ink: '#121110', ivory: '#F5F1EA', paper: '#FBF9F5', champ: '#9C8456', stone: '#D9D1C3', soft: '#6B655C', bg: '#ECE7DE' };
-  var serif = "'Cormorant Garamond', Georgia, 'Times New Roman', serif";
+  var serif = "'Cormorant Garamond', 'Times New Roman', Times, Georgia, serif";
   var sans = "Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif";
   var label = 'font-family:' + sans + ';font-size:10px;letter-spacing:2.4px;text-transform:uppercase;color:' + C.champ + ';';
 
@@ -137,7 +137,7 @@ function buildEmail(p, now) {
   (buttons.length ? '<tr><td style="padding:22px 24px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>' + buttons.join('') + '</tr></table></td></tr>' : '') +
   '<tr><td style="padding:6px 28px 30px;font-family:' + sans + ';font-size:12px;line-height:18px;color:' + C.soft + '">Pricing is discussed by phone only. Reply to this email to answer them directly.</td></tr>' +
   // footer
-  '<tr><td style="border-top:1px solid ' + C.stone + ';padding:16px 28px;font-family:' + sans + ';font-size:11px;letter-spacing:.4px;color:' + C.soft + '">Received ' + received + ' (Los Angeles) &nbsp;·&nbsp; via guygoresh.com</td></tr>' +
+  '<tr><td style="border-top:1px solid ' + C.stone + ';padding:16px 28px;font-family:' + sans + ';font-size:11px;letter-spacing:.4px;color:' + C.soft + '">Received ' + received + ' (Los Angeles) &nbsp;·&nbsp; via <a href="https://guygoresh.com" style="color:' + C.soft + ';text-decoration:none">guygoresh.com</a></td></tr>' +
 '</table></td></tr></table></body></html>';
 
   var text = 'New wedding inquiry\n\n' + clean_(p.name) + '\n' + (dateLine || 'Date not set') + (clean_(p.city) ? ' · ' + clean_(p.city) : '') +
