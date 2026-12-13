@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy | Guy Goresh</title>
+<meta name="description" content="How Guy Goresh handles the information couples share through guygoresh.com and inquiry forms.">
+<link rel="canonical" href="https://guygoresh.com/privacy/">
+<link rel="icon" href="/img/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/brand/favicon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/img/brand/apple-touch-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#f5f1ea;--ink:#121110;--soft:#6b655c;--line:#d9d1c3;--champ:#9c8456;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font:300 16.5px/1.75 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.narrow{max-width:760px;margin:0 auto}
+.btn{display:inline-block;border:1px solid currentColor;padding:15px 34px;font:400 14px/1 Inter,sans-serif;letter-spacing:.04em;transition:background .3s,color .3s}
+.btn:hover{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.btn.light:hover{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+a:focus-visible,.btn:focus-visible,button:focus-visible{outline:2px solid var(--champ);outline-offset:3px}
+
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:88px}
+.mark{display:block;line-height:0}.mark img{height:22px;width:auto}
+nav{display:flex;gap:34px;font-size:14px}
+nav a{display:inline-block;padding:10px 0;opacity:.85}nav a:hover{opacity:1}
+@media(max-width:720px){nav a:not(:last-child){display:none}}
+
+.crumbs{font-size:13px;color:var(--soft);padding-top:28px}
+.crumbs a{border-bottom:1px solid var(--line)}
+.head .narrow{max-width:1040px}
+.head{padding:clamp(56px,9vw,110px) 0 clamp(40px,6vw,72px);text-align:center}
+.label{font:400 12.5px/1 Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--champ)}
+.he{font:300 clamp(26px,3vw,34px)/1.2 "Frank Ruhl Libre",serif;color:var(--soft);margin-top:26px}
+.head h1{font-size:clamp(54px,9vw,112px);letter-spacing:-.01em;margin-top:10px}
+.head .sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(22px,2.6vw,30px);margin:18px 0 0}
+.rule{width:56px;height:1px;background:var(--champ);margin:40px auto 0}
+
+.video{position:relative;aspect-ratio:16/9;background:#1a1816;overflow:hidden}
+.video button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.video picture,.video img{position:absolute;inset:0}
+.video img{object-position:50% 30%;transition:transform .8s ease}
+.video button:hover img{transform:scale(1.015)}
+.video .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,8,0) 40%,rgba(10,9,8,.7) 100%)}
+.video .play{position:absolute;left:clamp(20px,4vw,48px);bottom:clamp(20px,4vw,44px);display:flex;align-items:center;gap:18px;color:var(--ivory)}
+.video .ring{width:64px;height:64px;border:1px solid rgba(245,241,234,.85);border-radius:50%;display:grid;place-items:center}
+.video .ring svg{margin-left:4px}
+.video .cap{font-family:"Cormorant Garamond",serif;font-size:clamp(20px,2.2vw,26px);line-height:1.2}
+.video .cap small{display:block;font:400 12px Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;opacity:.8;margin-top:6px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:600px){.video{aspect-ratio:4/5}.video img{object-position:50% 20%;filter:grayscale(1)}.video .ring{width:52px;height:52px}.video .shade{background:linear-gradient(180deg,rgba(10,9,8,0) 55%,rgba(10,9,8,.8) 100%)}}
+.note{font-size:13px;color:var(--soft);margin-top:14px;text-align:center}
+
+.body{padding:clamp(72px,10vw,130px) 0}
+.block{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,72px);padding:38px 0;border-top:1px solid var(--line)}
+.block:last-child{border-bottom:1px solid var(--line)}
+.block h2{font-size:clamp(30px,3.2vw,42px)}
+.block p{margin:0;color:#3b3732;max-width:36em}
+.block p+p{margin-top:16px}
+@media(max-width:760px){.block{grid-template-columns:1fr;gap:12px}}
+
+.faq{background:var(--ink);color:var(--ivory);padding:clamp(80px,11vw,140px) 0}
+.faq h2{font-size:clamp(40px,4.6vw,60px);text-align:center;margin-bottom:clamp(36px,5vw,60px)}
+.faq details{border-top:1px solid #3a3631}
+.faq details:last-child{border-bottom:1px solid #3a3631}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:26px 0;font-family:"Cormorant Garamond",serif;font-size:clamp(22px,2.3vw,28px);line-height:1.25}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font:300 26px/1 Inter,sans-serif;color:var(--champ);transition:transform .3s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{margin:0 0 28px;color:#cfc8bc;max-width:40em}
+.faq summary:focus-visible{outline:2px solid var(--champ);outline-offset:4px}
+
+.cta{text-align:center;padding:clamp(90px,12vw,150px) 0}
+.cta h2{font-size:clamp(40px,5vw,68px)}
+.cta p{color:var(--soft);max-width:30em;margin:20px auto 36px}
+
+footer{border-top:1px solid var(--line);padding:36px 0;font-size:13px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.flogo{display:block;height:44px;width:auto;margin-bottom:6px}
+.fl{display:flex;flex-wrap:wrap;gap:22px}.fl a{display:inline-block;padding:10px 0}.fl a:hover{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.video img{transition:none}}
+
+.policy h2{font-size:clamp(28px,3vw,36px);margin:48px 0 12px}
+.policy p,.policy li{color:#3b3732;max-width:40em}
+.policy ul{padding-left:1.1em}
+.policy a{border-bottom:1px solid var(--line)}
+.updated{font-size:13px;color:var(--soft);margin-top:18px}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="mark" href="/" aria-label="Guy Goresh, home"><img src="/img/brand/wordmark-ink.svg" alt="Guy Goresh" width="185" height="22"></a>
+  <nav><a href="/#ceremony">Services</a><a href="/#about">About</a><a href="/#contact">Inquire</a></nav>
+ </div>
+</header>
+<main>
+ <section class="head" style="padding-bottom:0">
+  <div class="wrap narrow">
+   <div class="label">Privacy</div>
+   <h1 style="font-size:clamp(48px,7vw,84px);margin-top:18px">Your information</h1>
+   <p class="updated">Last updated December 13, 2026</p>
+   <div class="rule"></div>
+  </div>
+ </section>
+ <section class="body" style="padding-top:clamp(40px,6vw,72px)">
+  <div class="wrap narrow policy">
+   <p>This notice explains what Guy Goresh (&ldquo;Guy&rdquo;, &ldquo;we&rdquo;) collects when you use guygoresh.com or an inquiry form on Facebook or Instagram, and how it is used.</p>
+
+   <h2>What we collect</h2>
+   <p>Only what you choose to send in an inquiry: your names, phone number, email, wedding date, city, venue, the service you are interested in, the best time for a call and any note you add. We do not ask for payment details through the website or inquiry forms.</p>
+
+   <h2>How we use it</h2>
+   <ul>
+    <li>To check availability for your date and call or write to you about your ceremony.</li>
+    <li>To follow up on your inquiry and, if you book, to prepare your event.</li>
+   </ul>
+   <p>We do not sell your information, and we do not use it for unrelated marketing.</p>
+
+   <h2>Services that handle it</h2>
+   <p>Website inquiries are delivered to Guy&rsquo;s email through Google (Google Apps Script and Gmail), with FormSubmit as a backup delivery service. Inquiries sent through a Facebook or Instagram form are collected by Meta and delivered to Guy. The website loads its fonts from Google Fonts, and song videos play from YouTube only when you press play. Each of these services handles data under its own privacy policy.</p>
+
+   <h2>How long we keep it</h2>
+   <p>Inquiries are kept in Guy&rsquo;s email and booking records for as long as they are useful for your event and our records, and are deleted on request where we are not required to keep them.</p>
+
+   <h2>Your choices</h2>
+   <p>You can ask to see, correct or delete the information you sent us, or ask us not to contact you again, by writing to <a href="mailto:guygoresh20@gmail.com">guygoresh20@gmail.com</a>. California residents may exercise the rights available to them under California law the same way.</p>
+
+   <h2>Contact</h2>
+   <p>Guy Goresh, Los Angeles, California<br><a href="mailto:guygoresh20@gmail.com">guygoresh20@gmail.com</a> &middot; <a href="tel:+18184833081">818 483 3081</a></p>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap"><span><img class="flogo" src="/img/brand/wordmark-tagline-ink.svg" alt="Guy Goresh, Wedding Singer" loading="lazy">© 2026 Guy Goresh · Los Angeles</span><span class="fl"><a href="https://wa.me/18184833081" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/guy.goresh/" rel="noopener">Instagram</a><a href="https://www.youtube.com/@tlvband-guygoresh3478" rel="noopener">YouTube</a><a href="https://www.facebook.com/704066616284181" rel="noopener">Facebook</a></span></div></footer>
+</body>
+</html>
