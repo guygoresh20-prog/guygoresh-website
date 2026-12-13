@@ -25,5 +25,7 @@ Registrar and DNS stay at GoDaddy. Hosting: GitHub Pages from this repo (`main`,
 Launch DNS (GoDaddy): turn off forwarding; A @ -> 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153; CNAME www -> guygoresh20-prog.github.io. Keep TXT and _dmarc records.
 Backup of the DNS before launch: `docs/dns-backup-2026-12-13.md`.
 
+**Launched 2026-12-13:** repo made public, Pages enabled (main, root, custom domain guygoresh.com), GoDaddy forwarding to Instagram removed, DNS set as above. Rollback: in GoDaddy, set the A @ records back to the backup values and re-add forwarding to https://www.instagram.com/guy.goresh/ (302).
+
 ## Editing
 Change text or photos in `index.html` / `img/`, commit to `main`; GitHub Pages republishes in about a minute.
