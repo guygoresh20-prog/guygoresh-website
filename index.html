@@ -85,7 +85,7 @@ section{padding:clamp(80px,12vw,150px) 0}
 .contact a{border-bottom:1px solid var(--line)}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px}
 form .w{grid-column:1/-1}
-label{display:grid;gap:4px;font-size:13.5px;color:var(--soft);letter-spacing:.03em}
+label{display:grid;gap:4px;font-size:13.5px;color:var(--soft);letter-spacing:.03em}label[hidden]{display:none}.opt{font-style:normal;opacity:.75}
 input,select,textarea{font:400 16px/1.4 Inter,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid #b9b0a1;padding:10px 0;border-radius:0;width:100%}
 input:focus,select:focus,textarea:focus{outline:none;border-bottom:2px solid var(--ink)}
 a:focus-visible,.btn:focus-visible{outline:2px solid var(--champ);outline-offset:3px}
@@ -193,6 +193,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
      <label class="w">Venue<input name="venue"></label>
      <label class="w">Service<select name="service" required><option value="">Select</option><option>Chuppah ceremony</option><option>Chuppah + 30-minute performance</option></select></label>
      <label class="w">Best time for a call with Guy<select name="call_time"><option value="">Select</option><option>Weekday morning</option><option>Weekday afternoon</option><option>Weekday evening</option><option>Weekend</option></select></label>
+     <label class="w"><span>How did you hear about Guy? <i class="opt">(optional)</i></span><select name="heard_from" id="hf"><option value="">Select</option><option>Google search</option><option>Google Maps / Business profile</option><option>Instagram</option><option>YouTube</option><option>Facebook</option><option>Friend or family</option><option>Attended a wedding with Guy</option><option>Wedding planner</option><option>Venue</option><option>Wedding website (The Knot, Zola, etc.)</option><option>Other</option></select></label>
+     <label class="w" id="hfo" hidden><span>Where did you hear about Guy? <i class="opt">(optional)</i></span><input name="heard_other" maxlength="120"></label>
      <label class="w">Anything we should know<textarea name="notes"></textarea></label>
      <div style="display:none" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="new-password" aria-label="Leave empty"></div>
      <button class="btn" type="submit">Request a call</button>
@@ -215,6 +217,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  const T0=Date.now();
  const f=document.getElementById('f'), btn=f.querySelector('button'), sent=document.getElementById('sent');
  const ok=j=>{if(String(j.success)!=='true')throw 0;return j;};
+ const hf=document.getElementById('hf'), hfo=document.getElementById('hfo');
+ hf.addEventListener('change',()=>{hfo.hidden=hf.value!=='Other';});
  f.addEventListener('submit',e=>{
   e.preventDefault(); if(!f.reportValidity()) return;
   const d=new FormData(f); if(d.get('_honey')){sent.style.display='block';return;}
@@ -224,7 +228,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     return fetch(BACKUP,{method:'POST',body:b,headers:{Accept:'application/json'}}).then(r=>r.json()).then(ok);};
   fetch(PRIMARY,{method:'POST',body:new URLSearchParams(d)}).then(r=>r.json()).then(ok).catch(backup)
    .then(()=>{sent.textContent='Thank you. Guy will call you to talk through your day.'; sent.style.display='block'; btn.textContent='Sent';
-     if(window.gtag)gtag('event','generate_lead',{service:d.get('service')});})
+     if(window.gtag)gtag('event','generate_lead',{service:d.get('service'),heard_from:d.get('heard_from')||'not answered'});})
    .catch(()=>{btn.disabled=false;btn.textContent='Request a call';
      sent.innerHTML='Your message could not be sent. Please call or text <a href="tel:+18184833081">818 483 3081</a>, or email <a href="mailto:guygoresh20@gmail.com">guygoresh20@gmail.com</a>.';sent.style.display='block';});
  });

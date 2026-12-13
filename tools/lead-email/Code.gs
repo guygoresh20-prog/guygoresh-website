@@ -68,6 +68,8 @@ function buildEmail(p, now) {
     countdown = days > 1 ? days + ' days away' : days === 1 ? 'Tomorrow' : days === 0 ? 'Today' : 'Date has passed';
   }
   var city = esc_(p.city), venue = esc_(p.venue);
+  var heardRaw = clean_(p.heard_from) + (clean_(p.heard_other) ? (clean_(p.heard_from) ? ': ' : '') + clean_(p.heard_other) : '');
+  var heard = esc_(heardRaw);
   var rp = laParts_(now);
   var received = rp.weekday + ', ' + MONTHS[+rp.month - 1].slice(0, 3) + ' ' + rp.day + ', ' + rp.hour + ':' + rp.minute + ' ' + rp.dayPeriod;
 
@@ -79,6 +81,7 @@ function buildEmail(p, now) {
   var label = 'font-family:' + sans + ';font-size:10px;letter-spacing:2.4px;text-transform:uppercase;color:' + C.champ + ';';
 
   function cell(k, v) {
+    if (!k) return '<td style="padding:14px 0;border-top:1px solid ' + C.stone + ';width:50%"></td>';
     return '<td valign="top" style="padding:14px 0;border-top:1px solid ' + C.stone + ';width:50%;padding-right:12px">' +
       '<div style="' + label + 'color:' + C.soft + '">' + k + '</div>' +
       '<div style="font-family:' + sans + ';font-size:15px;line-height:22px;color:' + C.ink + ';padding-top:4px">' + (v || '<span style="color:' + C.soft + '">—</span>') + '</div></td>';
@@ -125,6 +128,7 @@ function buildEmail(p, now) {
              cell('Best time to call', esc_(p.call_time)) + '</tr>' +
     '<tr>' + cell('Email', email ? '<a href="mailto:' + esc_(email) + '" style="color:' + C.ink + ';text-decoration:none;word-break:break-all">' + esc_(email) + '</a>' : '') +
              cell('City', city) + '</tr>' +
+    '<tr>' + cell('Heard about Guy', heard || '<span style="color:' + C.soft + '">Not answered</span>') + cell('', '') + '</tr>' +
   '</table></td></tr>' +
   // notes
   (notes ? '<tr><td style="padding:10px 28px 6px"><div style="background:' + C.ivory + ';border-left:2px solid ' + C.champ + ';padding:16px 18px">' +
@@ -139,7 +143,7 @@ function buildEmail(p, now) {
 
   var text = 'New wedding inquiry\n\n' + clean_(p.name) + '\n' + (dateLine || 'Date not set') + (clean_(p.city) ? ' · ' + clean_(p.city) : '') +
     '\n\nService: ' + clean_(p.service) + '\nVenue: ' + clean_(p.venue) + '\nPhone: ' + phone + '\nEmail: ' + email +
-    '\nBest time to call: ' + clean_(p.call_time) + '\n\nNote: ' + clean_(p.notes) + '\n\nReceived ' + received + ' (Los Angeles) via guygoresh.com';
+    '\nBest time to call: ' + clean_(p.call_time) + '\nHeard about Guy: ' + (heardRaw || 'Not answered') + '\n\nNote: ' + clean_(p.notes) + '\n\nReceived ' + received + ' (Los Angeles) via guygoresh.com';
 
   var data = {
     logo: LOGO, name: clean_(p.name) || 'New inquiry',
@@ -147,7 +151,8 @@ function buildEmail(p, now) {
     countdown: countdown,
     rows: [[['Service', clean_(p.service)], ['Venue', clean_(p.venue)]],
            [['Phone', phone], ['Best time to call', clean_(p.call_time)]],
-           [['Email', email], ['City', clean_(p.city)]]],
+           [['Email', email], ['City', clean_(p.city)]],
+           [['Heard about Guy', heardRaw || 'Not answered'], ['', '']]],
     note: clean_(p.notes),
     received: 'Received ' + received + ' (Los Angeles)  \u00b7  via guygoresh.com',
     links: { call: phone ? 'tel:+' + digits : '', text: phone ? 'sms:+' + digits : '', whatsapp: phone ? 'https://wa.me/' + digits : '',
@@ -219,6 +224,7 @@ function cardLayout_(d) {
     y += 14;
     var h = 0;
     r.forEach(function (c, i) {
+      if (!c[0]) return;
       var x = CP + i * colW;
       T({ x: x, y: y, w: valW, h: 14, text: spaced_(c[0]), font: 'Inter', size: 9.5, color: COL.soft });
       var v = c[1] || '—', n = lines_(v, 'sans', 14.5, valW);
@@ -363,5 +369,5 @@ if (typeof module !== 'undefined') module.exports = { buildEmail: buildEmail, ca
 
 // Manual test: run once from the editor to preview the lead card in Gmail.
 function sendTestLeadCard() {
-  sendLeadCard_({name:'TEST - Sarah & Daniel (sample)', phone:'(310) 555-0142', email:'guygoresh20@gmail.com', wedding_date:'2027-06-20', city:'Beverly Hills', venue:'TEST venue', service:'Chuppah + 30-minute performance', call_time:'Weekday evening', notes:'TEST lead card from the editor. Not a real client.'});
+  sendLeadCard_({heard_from:'Instagram', name:'TEST - Sarah & Daniel (sample)', phone:'(310) 555-0142', email:'guygoresh20@gmail.com', wedding_date:'2027-06-20', city:'Beverly Hills', venue:'TEST venue', service:'Chuppah + 30-minute performance', call_time:'Weekday evening', notes:'TEST lead card from the editor. Not a real client.'});
 }
