@@ -70,6 +70,11 @@ function buildEmail(p, now) {
   var city = esc_(p.city), venue = esc_(p.venue);
   var heardRaw = clean_(p.heard_from) + (clean_(p.heard_other) ? (clean_(p.heard_from) ? ': ' : '') + clean_(p.heard_other) : '');
   var heard = esc_(heardRaw);
+  // Ad click (hidden fields from the landing URL). Empty for organic visits.
+  var adRaw = [clean_(p.utm_source), clean_(p.utm_medium), clean_(p.utm_campaign)].filter(String).join(' / ') +
+    (p.gclid ? ' · Google click' : '') + (p.msclkid ? ' · Microsoft click' : '') + (p.fbclid ? ' · Meta click' : '');
+  adRaw = adRaw.replace(/^ · /, '');
+  var ad = esc_(adRaw);
   var rp = laParts_(now);
   var received = rp.weekday + ', ' + MONTHS[+rp.month - 1].slice(0, 3) + ' ' + rp.day + ', ' + rp.hour + ':' + rp.minute + ' ' + rp.dayPeriod;
 
@@ -128,7 +133,7 @@ function buildEmail(p, now) {
              cell('Best time to call', esc_(p.call_time)) + '</tr>' +
     '<tr>' + cell('Email', email ? '<a href="mailto:' + esc_(email) + '" style="color:' + C.ink + ';text-decoration:none;word-break:break-all">' + esc_(email) + '</a>' : '') +
              cell('City', city) + '</tr>' +
-    '<tr>' + cell('Heard about Guy', heard || '<span style="color:' + C.soft + '">Not answered</span>') + cell('', '') + '</tr>' +
+    '<tr>' + cell('Heard about Guy', heard || '<span style="color:' + C.soft + '">Not answered</span>') + cell(ad ? 'Ad click' : '', ad) + '</tr>' +
   '</table></td></tr>' +
   // notes
   (notes ? '<tr><td style="padding:10px 28px 6px"><div style="background:' + C.ivory + ';border-left:2px solid ' + C.champ + ';padding:16px 18px">' +
@@ -143,7 +148,7 @@ function buildEmail(p, now) {
 
   var text = 'New wedding inquiry\n\n' + clean_(p.name) + '\n' + (dateLine || 'Date not set') + (clean_(p.city) ? ' · ' + clean_(p.city) : '') +
     '\n\nService: ' + clean_(p.service) + '\nVenue: ' + clean_(p.venue) + '\nPhone: ' + phone + '\nEmail: ' + email +
-    '\nBest time to call: ' + clean_(p.call_time) + '\nHeard about Guy: ' + (heardRaw || 'Not answered') + '\n\nNote: ' + clean_(p.notes) + '\n\nReceived ' + received + ' (Los Angeles) via guygoresh.com';
+    '\nBest time to call: ' + clean_(p.call_time) + '\nHeard about Guy: ' + (heardRaw || 'Not answered') + (adRaw ? '\nAd click: ' + adRaw + (clean_(p.landing_page) ? ' (landed on ' + clean_(p.landing_page) + ')' : '') : '') + '\n\nNote: ' + clean_(p.notes) + '\n\nReceived ' + received + ' (Los Angeles) via guygoresh.com';
 
   var data = {
     logo: LOGO, name: clean_(p.name) || 'New inquiry',
@@ -152,7 +157,7 @@ function buildEmail(p, now) {
     rows: [[['Service', clean_(p.service)], ['Venue', clean_(p.venue)]],
            [['Phone', phone], ['Best time to call', clean_(p.call_time)]],
            [['Email', email], ['City', clean_(p.city)]],
-           [['Heard about Guy', heardRaw || 'Not answered'], ['', '']]],
+           [['Heard about Guy', heardRaw || 'Not answered'], [adRaw ? 'Ad click' : '', adRaw]]],
     note: clean_(p.notes),
     received: 'Received ' + received + ' (Los Angeles)  \u00b7  via guygoresh.com',
     links: { call: phone ? 'tel:+' + digits : '', text: phone ? 'sms:+' + digits : '', whatsapp: phone ? 'https://wa.me/' + digits : '',
