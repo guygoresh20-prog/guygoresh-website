@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guy Goresh website, motion preview 2</title>
+<meta name="claude:search" content="Private preview of a Jewish wedding singer's website with quiet, editorial motion: a soft page-load intro, slow hero zoom and parallax, letter and line reveals, photos that unveil on scroll and refined hover states. Ivory, ink and champagne palette with Cormorant Garamond headings. Adds smooth scrolling, a short black-and-white ceremony film that opens up as you scroll and a horizontally moving gallery of wedding moments; the inquiry form is disabled.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../img/brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../img/l-hero2.webp" type="image/webp">
+<script>
+/* Motion level for this preview: "rich" (default) or "subtle". Chosen before paint so nothing flashes. */
+{let m='rich';
+ const d=document.documentElement;d.dataset.motion=m;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm');
+ else d.classList.add('loading');}
+</script>
+<style>
+:root{--ivory:#f5f1ea;--ink:#121110;--soft:#6b655c;--line:#d9d1c3;--champ:#9c8456;color-scheme:light;
+ --ease:cubic-bezier(.22,.7,.1,1);--ease-io:cubic-bezier(.65,0,.35,1);--d:1.1s;--rise:22px}
+html[data-motion=rich]{--d:1.45s;--rise:46px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--ivory);color:var(--ink);font:300 16.5px/1.75 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+
+/* Buttons: ink fill rises from below on hover */
+.btn{position:relative;display:inline-block;overflow:hidden;isolation:isolate;border:1px solid currentColor;padding:15px 34px;font:400 14px/1 Inter,sans-serif;letter-spacing:.04em;transition:color .55s var(--ease),border-color .55s var(--ease)}
+.btn:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);transform:translateY(101%);transition:transform .6s var(--ease)}
+.btn:hover:before{transform:none}
+.btn:hover{color:var(--ivory);border-color:var(--ink)}
+.btn.light:before{background:var(--ivory)}
+.btn.light:hover{color:var(--ink);border-color:var(--ivory)}
+
+/* Header: transparent over the hero, quiet ivory glass after it */
+header{position:fixed;inset:0 0 auto;z-index:20;color:var(--ivory);transition:background .6s var(--ease),color .6s var(--ease),box-shadow .6s var(--ease),transform .7s var(--ease)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:88px;transition:height .6s var(--ease)}
+header.solid{background:rgba(245,241,234,.86);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+header.solid .wrap{height:66px}
+header.away{transform:translateY(-100%)}
+.mark{position:relative;display:block;line-height:0}
+.mark img{height:22px;width:auto;transition:opacity .6s var(--ease)}
+.mark .iv{filter:drop-shadow(0 1px 6px rgba(0,0,0,.45))}
+.mark .ik{position:absolute;left:0;top:0;opacity:0}
+header.solid .mark .iv{opacity:0}header.solid .mark .ik{opacity:1}
+nav{display:flex;gap:34px;font-size:14px}
+nav a{position:relative;opacity:.88;transition:opacity .3s}
+nav a:after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .55s var(--ease)}
+nav a:hover{opacity:1}nav a:hover:after{transform:scaleX(1);transform-origin:left}
+@media(max-width:720px){nav a:not(:last-child){display:none}}
+
+/* Hero */
+.hero{position:relative;height:100svh;min-height:620px;color:var(--ivory);background:#1a1816;overflow:hidden}
+.hero .ph{position:absolute;inset:-6% 0 0;will-change:transform}
+.hero img{object-position:60% 35%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,8,.45) 0,rgba(10,9,8,0) 30%,rgba(10,9,8,0) 45%,rgba(10,9,8,.75) 100%),linear-gradient(90deg,rgba(10,9,8,.55) 0,rgba(10,9,8,0) 55%)}
+.hero .shade{position:absolute;inset:0;z-index:1;background:#0a0908;opacity:0;pointer-events:none}
+.hero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;padding-bottom:clamp(48px,9vh,96px);will-change:transform,opacity}
+.hero h1{font-size:clamp(52px,9vw,124px);letter-spacing:-.01em}
+.hero p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(20px,2.4vw,28px);margin:14px 0 34px;max-width:28em}
+.cue{position:absolute;left:50%;bottom:26px;z-index:2;width:1px;height:54px;background:rgba(245,241,234,.25);overflow:hidden;display:none}
+.cue:after{content:"";position:absolute;left:0;top:0;width:1px;height:100%;background:var(--ivory);animation:cue 2.4s var(--ease-io) infinite}
+@keyframes cue{0%{transform:translateY(-100%)}55%{transform:translateY(0)}100%{transform:translateY(100%)}}
+html[data-motion=rich] .cue{display:block}
+@media(max-width:720px){.cue{display:none!important}}
+
+section{padding:clamp(80px,12vw,150px) 0}
+.intro{text-align:center}
+.intro p{font-family:"Cormorant Garamond",serif;font-size:clamp(26px,3.3vw,40px);line-height:1.3;max-width:24em;margin:0 auto}
+.rule{width:56px;height:1px;background:var(--champ);margin:40px auto 0}
+
+.offer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+.offer figure{position:relative;margin:0;aspect-ratio:4/5;overflow:hidden;background:#e6dfd3}
+.offer h2{font-size:clamp(34px,3.6vw,48px);margin:30px 0 12px}
+.offer p{color:var(--soft);max-width:30em;margin:0}
+.offer .lower{margin-top:clamp(0px,9vw,120px)}
+@media(max-width:760px){.offer{grid-template-columns:1fr}.offer .lower{margin-top:0}}
+/* photo inside its frame: room for in-frame parallax + slow hover zoom */
+.pf{position:absolute;inset:-7% 0;display:block;will-change:transform}
+.pf img{transition:transform 1.8s var(--ease)}
+@media(hover:hover){figure.zoom:hover .pf img{transform:scale(1.045)}}
+
+.band{background:var(--ink);color:var(--ivory)}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
+.about figure{position:relative;margin:0;aspect-ratio:3/4;overflow:hidden;background:#2a2723}
+.about h2{font-size:clamp(40px,4.6vw,64px);margin-bottom:28px}
+.about p{color:#cfc8bc;max-width:32em}
+.facts{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px}
+.facts:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:#3a3631;transform-origin:left}
+.facts div{padding:22px 0 0}
+.facts b{display:block;font:400 30px/1.1 "Cormorant Garamond",serif;color:var(--ivory)}
+.facts span{font-size:13px;color:#a39b8e}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+
+.inquire{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px)}
+.inquire h2{font-size:clamp(44px,5vw,72px);margin-bottom:22px}
+.inquire .side p{color:var(--soft);max-width:26em}
+.contact{margin-top:34px;font-size:15px;line-height:2}
+.contact a,.social a,.review a,.repertoire a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;border-bottom:1px solid var(--line);transition:background-size .6s var(--ease)}
+.repertoire a{border-color:var(--champ)}
+.contact a:hover,.social a:hover,.review a:hover,.repertoire a:hover{background-size:100% 1px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px}
+form .w{grid-column:1/-1}
+label{position:relative;display:grid;gap:4px;font-size:13.5px;color:var(--soft);letter-spacing:.03em;transition:color .4s}
+label[hidden]{display:none}.opt{font-style:normal;opacity:.75}
+label:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+label:focus-within{color:var(--ink)}label:focus-within:after{transform:scaleX(1)}
+input,select,textarea{font:400 16px/1.4 Inter,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid #b9b0a1;padding:10px 0;border-radius:0;width:100%}
+input:focus,select:focus,textarea:focus{outline:none}
+a:focus-visible,.btn:focus-visible,button:focus-visible{outline:2px solid var(--champ);outline-offset:3px}
+textarea{min-height:90px;resize:vertical}
+form .btn{justify-self:start;background:var(--ink);color:var(--ivory);border-color:var(--ink);cursor:pointer}
+form .btn:before{background:var(--ivory)}
+form .btn:hover{color:var(--ink)}
+#sent{display:none;font-family:"Cormorant Garamond",serif;font-size:24px}
+@media(max-width:760px){.inquire{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+
+.repertoire{text-align:center;margin-top:clamp(48px,7vw,88px);font-size:15px}
+footer{border-top:1px solid var(--line);padding:36px 0;font-size:13px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.flogo{display:block;height:44px;width:auto;margin-bottom:6px}
+.fl{display:flex;flex-wrap:wrap;gap:22px}.fl a{transition:color .3s}.fl a:hover{color:var(--ink)}
+.social{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px;font-size:14px}.social a{padding-bottom:2px}
+.review{margin-top:22px;font-size:14px}
+.social a,.fl a,.contact a,nav a{display:inline-block;padding:10px 0}
+.wa{position:fixed;right:20px;bottom:20px;z-index:9;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--ivory);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:transform .5s var(--ease),background .3s,opacity .8s var(--ease)}
+html .wa:hover{background:#2a2724;transform:translateY(-3px)}
+@media(max-width:720px){.hero img{object-position:70% 35%}.hero:after{background:linear-gradient(180deg,rgba(10,9,8,.4) 0,rgba(10,9,8,0) 25%,rgba(10,9,8,0) 40%,rgba(10,9,8,.85) 100%)}nav a{opacity:1;text-shadow:0 1px 8px rgba(0,0,0,.5)}header.solid nav a{text-shadow:none}}
+@media(max-width:760px){.facts{grid-template-columns:1fr 1fr;row-gap:8px}.facts b{font-size:24px}}
+
+/* ---------- Page-load intro ---------- */
+.curtain{animation:bail 0s 3.4s forwards;position:fixed;inset:0;z-index:50;background:var(--ivory);display:grid;place-items:center;pointer-events:none}
+.curtain img{width:min(300px,62vw);height:auto;clip-path:inset(0 100% 0 0);opacity:.95}
+.curtain i{position:absolute;left:50%;top:calc(50% + 34px);width:min(300px,62vw);height:1px;background:var(--champ);transform:translateX(-50%) scaleX(0)}
+html:not(.loading) .curtain,html.rm .curtain{display:none}
+html.go .curtain img{animation:wm .9s var(--ease-io) .05s forwards}
+html.go .curtain i{animation:ln .9s var(--ease-io) .15s forwards}
+html.lift .curtain{transition:transform 1s var(--ease-io),opacity .7s ease;transform:translateY(-100%)}
+html[data-motion=subtle].lift .curtain{transform:none;opacity:0}
+@keyframes bail{to{visibility:hidden}}
+@keyframes wm{to{clip-path:inset(0 0 0 0)}}
+@keyframes ln{to{transform:translateX(-50%) scaleX(1)}}
+
+/* ---------- Reveals (only when JS runs and motion is allowed) ---------- */
+html:not(.rm) .ln{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.16em}
+html:not(.rm) .ln>span{display:inline-block;transform:translateY(105%);transition:transform var(--d) var(--ease)}
+html:not(.rm) .ch{display:inline-block;transform:translateY(110%);transition:transform 1.3s var(--ease)}
+html:not(.rm) .up{opacity:0;transform:translateY(var(--rise));transition:opacity var(--d) var(--ease),transform var(--d) var(--ease)}
+html:not(.rm) .rule{transform:scaleX(0);transition:transform 1.4s var(--ease) .2s}
+html:not(.rm) .facts:before{transform:scaleX(0);transition:transform 1.6s var(--ease)}
+html:not(.rm) .unveil{clip-path:inset(0 0 100% 0);transition:clip-path calc(var(--d) + .2s) var(--ease-io)}
+html:not(.rm) .unveil .pf img{transform:scale(1.08)}
+html[data-motion=rich]:not(.rm) .unveil .pf img{transform:scale(1.22)}
+html:not(.rm) .unveil.in .pf img{transform:none;transition:transform 2.2s var(--ease)}
+html:not(.rm) .unveil.in.zoom:hover .pf img{transform:scale(1.045);transition:transform 1.8s var(--ease)}
+html:not(.rm) .side-in{clip-path:inset(0 100% 0 0)}
+html:not(.rm) .in .ln>span,html:not(.rm) .ln.in>span,html:not(.rm) .in .ch,html:not(.rm) .up.in{transform:none;opacity:1}
+html:not(.rm) .rule.in,html:not(.rm) .facts.in:before{transform:none}
+html:not(.rm) .unveil.in{clip-path:inset(0 0 0 0)}
+/* hero load sequence */
+html:not(.rm) .hero .ph img{transform:scale(1.07);transition:transform 2.6s var(--ease)}
+html[data-motion=rich]:not(.rm) .hero .ph img{transform:scale(1.16);transition-duration:3.2s}
+html.ready:not(.rm) .hero .ph img{transform:none}
+html:not(.rm) header .wrap>*{opacity:0;transform:translateY(-10px);transition:opacity 1s var(--ease) .5s,transform 1s var(--ease) .5s}
+html.ready header .wrap>*{opacity:1;transform:none}
+html:not(.rm):not(.ready) .wa{opacity:0}
+html.ready:not(.rm) .wa{animation:waIn .9s var(--ease) 1.4s both}
+@keyframes waIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* intro words lit by scroll (rich) */
+.wd{transition:opacity .25s linear}
+
+/* ---------- Custom cursor (rich, mouse only) ---------- */
+.cur,.dot{position:fixed;left:0;top:0;z-index:60;pointer-events:none;border-radius:50%;display:none}
+.cur{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid var(--champ);transition:width .45s var(--ease),height .45s var(--ease),margin .45s var(--ease),background .45s,border-color .45s,opacity .4s}
+.dot{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;background:var(--champ)}
+.cur.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(156,132,86,.12);border-color:rgba(156,132,86,.7)}
+.cur.hide,.dot.hide{opacity:0}
+@media(hover:hover) and (pointer:fine){html[data-motion=rich]:not(.rm) .cur{display:grid}html[data-motion=rich]:not(.rm) .dot{display:block}}
+
+
+html.lenis,html.lenis body{height:auto}html.lenis{scroll-behavior:auto}
+.lenis.lenis-stopped{overflow:clip}
+
+/* split headings: words rise one after another */
+.wds{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.wds>span{display:inline-block;transform:translateY(108%);transition:transform 1.25s var(--ease)}
+.in .wds>span,.wds.in>span{transform:none}
+html.rm .wds>span{transform:none}
+
+/* film */
+.film{position:relative;padding:0;height:min(92svh,900px);background:var(--ivory);overflow:hidden}
+.film .frame{position:absolute;inset:0;clip-path:inset(var(--fy,14%) var(--fx,16%) var(--fy,14%) var(--fx,16%));will-change:clip-path;background:#141210}
+.film video,.film .fp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--fs,1.12));will-change:transform}
+.film .frame:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,8,.15),rgba(10,9,8,0) 40%,rgba(10,9,8,.6))}
+.film .cover{position:absolute;inset:0;z-index:1}
+.film .cap{position:absolute;left:0;right:0;bottom:clamp(30px,7vh,70px);z-index:2;color:var(--ivory);text-align:center;opacity:var(--fo,0);transform:translateY(calc((1 - var(--fo,0))*20px))}
+.film .cap p{font:italic 400 clamp(24px,3vw,40px)/1.2 "Cormorant Garamond",serif;margin:0 0 16px}
+.film .cap a{font-size:14px;letter-spacing:.04em;display:inline-block;padding:8px 0;border-bottom:1px solid rgba(245,241,234,.5);transition:border-color .4s}
+.film .cap a:hover{border-color:var(--ivory)}
+html.rm .film .frame{clip-path:none}html.rm .film .cap{opacity:1;transform:none}
+
+/* moments gallery */
+.moments{padding:clamp(80px,10vw,130px) 0 0}
+.mh{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(30px,4vw,56px)}
+.mh h2{font-size:clamp(40px,4.6vw,64px)}
+.mh p{color:var(--soft);margin:0;max-width:22em}
+@media(max-width:760px){.mh{flex-direction:column;align-items:flex-start;gap:14px}}
+.hline{height:1px;background:var(--champ);transform:scaleX(0);transform-origin:left;transition:transform 1.8s var(--ease);margin-top:18px}
+.hline.in,html.rm .hline{transform:none}
+.track-wrap{position:relative}
+.track{display:flex;gap:clamp(16px,2.4vw,36px);padding:0 0 10px max(clamp(20px,5vw,56px),calc((100vw - 1240px)/2 + clamp(20px,5vw,56px)));scroll-padding-inline:clamp(20px,5vw,56px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.card{flex:none;margin:0;scroll-snap-align:center;width:min(72vw,340px)}
+.card:last-child{margin-right:clamp(20px,5vw,56px)}
+.card .im{position:relative;aspect-ratio:4/5;overflow:hidden;background:#e6dfd3}
+.card.wide .im{aspect-ratio:4/5}
+.card img{filter:grayscale(1) contrast(1.04);transition:filter 1.2s var(--ease),transform 1.6s var(--ease)}
+.card.lit img{filter:none}
+.card figcaption{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--soft);padding-top:14px}
+.card figcaption b{font:italic 400 20px/1.2 "Cormorant Garamond",serif;color:var(--ink)}
+@media(hover:hover) and (pointer:fine){.card:hover img{filter:none;transform:scale(1.035)}}
+.mn{display:flex;gap:10px;padding:22px clamp(20px,5vw,56px) 0;justify-content:flex-end}
+.mn button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px;cursor:pointer;transition:background .4s,color .4s,border-color .4s}
+.mn button:hover{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+/* desktop: pinned, moves sideways as you scroll down */
+@media(min-width:900px) and (hover:hover) and (pointer:fine){
+ html:not(.rm) .pin{height:var(--pinh,300vh)}
+ html:not(.rm) .pin .stick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+ html:not(.rm) .pin .track{overflow:visible;scroll-snap-type:none;will-change:transform}
+ html:not(.rm) .pin .mn{display:none}
+ .card{width:clamp(300px,27vw,420px)}
+ .card.wide{width:clamp(460px,42vw,660px)}.card.wide .im{aspect-ratio:3/2}
+ .card:nth-child(even){margin-top:8vh}
+}
+.prog{height:1px;background:var(--line);margin:30px clamp(20px,5vw,56px) 0;position:relative}
+.prog i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--ink);transform:scaleX(var(--gp,0));transform-origin:left}
+@media not ((min-width:900px) and (hover:hover) and (pointer:fine)){.prog{display:none}}
+
+/* cursor label */
+.cur{display:none;place-items:center;font:500 11px/1 Inter,sans-serif;letter-spacing:.08em;color:var(--ink)}
+.cur.lbl{width:86px;height:86px;margin:-43px 0 0 -43px;background:var(--ivory);border-color:var(--ivory)}
+.cur:before{content:attr(data-l);opacity:0;transition:opacity .3s}.cur.lbl:before{opacity:1}
+
+/* ---------- Preview switch (not part of the website) ---------- */
+.pv{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:4px;padding:5px;background:rgba(18,17,16,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ivory);border-radius:999px;font:400 14px/1 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.pv span{padding:0 10px 0 8px;opacity:.7;font-size:13px}
+.pv button{font:inherit;color:inherit;background:transparent;border:0;border-radius:999px;min-height:40px;padding:0 15px;cursor:pointer}
+.pv button[aria-pressed=true]{background:var(--ivory);color:var(--ink)}
+.pv .re{padding:0 14px;font-size:14px}
+@media(max-width:420px){.pv span{display:none}}
+
+/* reduced motion: everything still, nothing hidden */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="curtain" aria-hidden="true"><img src="../img/brand/wordmark-ink.svg" alt=""><i></i></div>
+
+<header id="hd">
+ <div class="wrap">
+  <a class="mark" href="#top" aria-label="Guy Goresh, home"><img class="iv" src="../img/brand/wordmark-ivory.svg" alt="Guy Goresh" width="185" height="22"><img class="ik" src="../img/brand/wordmark-ink.svg" alt="" width="185" height="22"></a>
+  <nav><a href="#ceremony">Services</a><a href="#moments">Moments</a><a href="#about">About</a><a href="#contact">Inquire</a></nav>
+ </div>
+</header>
+
+<main id="top">
+ <section class="hero" style="padding:0">
+  <div class="ph"><picture><source srcset="../img/l-hero2.webp" type="image/webp"><img src="../img/l-hero2.jpg" alt="Guy Goresh singing in front of the chuppah as the bride and groom look on" fetchpriority="high"></picture></div>
+  <div class="shade"></div>
+  <div class="wrap" id="hw">
+   <h1 class="split" data-delay="0">Guy Goresh</h1>
+   <p class="ln hl"><span>Live vocals for the chuppah, and the celebration that follows.</span></p>
+   <div class="up hl"><a class="btn light mag" href="#contact">Inquire about your date</a></div>
+  </div>
+  <div class="cue" aria-hidden="true"></div>
+ </section>
+
+ <section class="intro">
+  <div class="wrap">
+   <p class="words">The music under the chuppah is the moment your guests remember. Guy sings it live, in Hebrew, with the restraint the ceremony deserves.</p>
+   <div class="rule rv"></div>
+  </div>
+ </section>
+
+ <section id="ceremony" style="padding-top:0">
+  <div class="wrap offer">
+   <article>
+    <figure class="unveil zoom rv"><span class="pf par"><picture><source srcset="../img/l-aisle.webp" type="image/webp"><img src="../img/l-aisle.jpg" alt="Guy Goresh in a tuxedo walking down an outdoor wedding aisle" loading="lazy"></picture></span></figure>
+    <h2 class="split2 rv">The Ceremony</h2>
+    <p class="up rv">Processional, blessings and the walk to the chuppah, sung live and shaped around your families and your officiant.</p>
+   </article>
+   <article class="lower drift">
+    <figure class="unveil zoom rv"><span class="pf par"><picture><source srcset="../img/l-portrait.webp" type="image/webp"><img src="../img/l-portrait.jpg" alt="Guy Goresh performing in a black tuxedo" loading="lazy"></picture></span></figure>
+    <h2 class="split2 rv">Ceremony &amp; Performance</h2>
+    <p class="up rv">The chuppah, followed by a thirty-minute live set at the reception: Israeli and Jewish favorites that bring every generation to the dance floor.</p>
+   </article>
+  </div>
+  <p class="wrap repertoire up rv"><a href="https://guygoresh.com/chuppah-songs/" rel="noopener">Explore the chuppah songs couples choose</a></p>
+ </section>
+
+
+ <section class="film" id="film" aria-label="Ceremony film">
+  <div class="frame">
+   <img class="fp" src="media/film-poster.jpg" alt="" aria-hidden="true">
+   <video muted loop playsinline preload="none" poster="media/film-poster.jpg" aria-label="Black and white footage of a garden chuppah, the aisle and the ceremony at night">
+    <source src="media/film.webm" type="video/webm"><source src="media/film.mp4" type="video/mp4">
+   </video>
+  </div>
+  <a class="cover" href="https://guygoresh.com/songs/erev-shel-shoshanim/" rel="noopener" tabindex="-1" aria-hidden="true"></a>
+  <div class="cap"><p>Erev Shel Shoshanim, sung live under the chuppah</p><a href="https://guygoresh.com/songs/erev-shel-shoshanim/" rel="noopener">Watch the full film</a></div>
+ </section>
+
+ <section id="about" class="band">
+  <div class="wrap about">
+   <figure class="unveil rv"><span class="pf par"><picture><source srcset="../img/l-chuppah.webp" type="image/webp"><img src="../img/l-chuppah.jpg" alt="Guy Goresh singing before the chuppah as the couple stands with their families" loading="lazy" style="object-position:62% 30%"></picture></span></figure>
+   <div>
+    <h2 class="split2 rv">About Guy</h2>
+    <p class="up rv">Guy Goresh is an Israeli vocalist based in Los Angeles. He performs at Jewish weddings and celebrations across the country, singing in Hebrew and English.</p>
+    <div class="facts rv">
+     <div class="up rv"><b>Los Angeles</b><span>Based</span></div>
+     <div class="up rv"><b>Nationwide</b><span>Performing</span></div>
+     <div class="up rv"><b>Hebrew · English</b><span>Repertoire</span></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+
+ <section class="moments" id="moments" aria-label="Moments">
+  <div class="pin"><div class="stick">
+   <div class="wrap mh"><div><h2 class="split2 rv">Moments</h2><div class="hline rv"></div></div><p class="up rv">From the first blessing to the last light of the evening.</p></div>
+   <div class="track-wrap"><div class="track" tabindex="0" aria-label="Gallery, scroll sideways"><figure class="card wide"><div class="im"><img src="img/m/ceremony.webp" style="object-position:32% 50%" alt="Under the chuppah" loading="lazy"></div><figcaption><b>Under the chuppah</b></figcaption></figure><figure class="card"><div class="im"><img src="img/m/flowers.webp" alt="The canopy" loading="lazy"></div><figcaption><b>The canopy</b></figcaption></figure><figure class="card wide"><div class="im"><img src="img/m/tallit.webp" alt="The tallit" loading="lazy"></div><figcaption><b>The tallit</b></figcaption></figure><figure class="card"><div class="im"><img src="img/m/aisle.webp" alt="The aisle" loading="lazy"></div><figcaption><b>The aisle</b></figcaption></figure><figure class="card wide"><div class="im"><img src="img/m/boutonniere.webp" alt="Before the walk" loading="lazy"></div><figcaption><b>Before the walk</b></figcaption></figure><figure class="card"><div class="im"><img src="img/m/details.webp" alt="The details" loading="lazy"></div><figcaption><b>The details</b></figcaption></figure><figure class="card wide"><div class="im"><img src="img/m/night.webp" alt="After dark" loading="lazy"></div><figcaption><b>After dark</b></figcaption></figure></div></div>
+   <div class="prog" aria-hidden="true"><i></i></div>
+   <div class="mn"><button type="button" class="pr" aria-label="Previous">←</button><button type="button" class="nx" aria-label="Next">→</button></div>
+  </div></div>
+ </section>
+
+ <section id="contact">
+  <div class="wrap inquire">
+   <div class="side">
+    <h2 class="split2 rv">Inquire</h2>
+    <p class="up rv">Share your date and venue. Guy will call you personally to check availability and talk through your ceremony.</p>
+    <div class="contact up rv">
+     <a href="tel:+18184833081">818 483 3081</a><br>
+     <a href="mailto:guygoresh20@gmail.com">guygoresh20@gmail.com</a><br>
+    </div>
+    <div class="social up rv">
+     <a href="https://wa.me/18184833081" rel="noopener">WhatsApp</a>
+     <a href="https://www.instagram.com/guy.goresh/" rel="noopener">Instagram</a>
+     <a href="https://www.youtube.com/@tlvband-guygoresh3478" rel="noopener">YouTube</a>
+     <a href="https://www.facebook.com/704066616284181" rel="noopener">Facebook</a>
+    </div>
+    <p class="review up rv"><a href="https://search.google.com/local/writereview?placeid=ChIJ4YXjM9mbwoAR3TaskrFOugs" rel="noopener">Celebrated with Guy? Leave a Google review</a></p>
+   </div>
+   <div>
+    <form id="f" novalidate>
+     <label class="up rv">Names<input name="name" autocomplete="off"></label>
+     <label class="up rv">Phone<input name="phone" type="tel" autocomplete="off"></label>
+     <label class="w up rv">Email<input name="email" type="email" autocomplete="off"></label>
+     <label class="up rv">Wedding date<input name="wedding_date" type="date"></label>
+     <label class="up rv">City<input name="city" autocomplete="off"></label>
+     <label class="w up rv">Venue<input name="venue"></label>
+     <label class="w up rv">Service<select name="service"><option value="">Select</option><option>Chuppah ceremony</option><option>Chuppah + 30-minute performance</option></select></label>
+     <label class="w up rv">Best time for a call with Guy<select name="call_time"><option value="">Select</option><option>Weekday morning</option><option>Weekday afternoon</option><option>Weekday evening</option><option>Weekend</option></select></label>
+     <label class="w up rv"><span>How did you hear about Guy? <i class="opt">(optional)</i></span><select name="heard_from" id="hf"><option value="">Select</option><option>Google search</option><option>Google Maps / Business profile</option><option>Instagram</option><option>YouTube</option><option>Facebook</option><option>Friend or family</option><option>Attended a wedding with Guy</option><option>Wedding planner</option><option>Venue</option><option>Wedding website (The Knot, Zola, etc.)</option><option>Other</option></select></label>
+     <label class="w" id="hfo" hidden><span>Where did you hear about Guy? <i class="opt">(optional)</i></span><input name="heard_other" maxlength="120"></label>
+     <label class="w up rv">Anything we should know<textarea name="notes"></textarea></label>
+     <button class="btn up rv" type="submit">Request a call</button>
+     <p id="sent" class="w" role="status" dir="rtl" lang="he">זו תצוגה מקדימה בלבד. הטופס כאן לא שולח כלום.</p>
+    </form>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer><div class="wrap up rv"><span><img class="flogo" src="../img/brand/wordmark-tagline-ink.svg" alt="Guy Goresh, Wedding Singer" loading="lazy">© 2026 Guy Goresh · Los Angeles</span><span class="fl"><a href="https://wa.me/18184833081" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/guy.goresh/" rel="noopener">Instagram</a><a href="https://www.youtube.com/@tlvband-guygoresh3478" rel="noopener">YouTube</a><a href="https://www.facebook.com/704066616284181" rel="noopener">Facebook</a><a href="https://search.google.com/local/writereview?placeid=ChIJ4YXjM9mbwoAR3TaskrFOugs" rel="noopener">Google review</a></span></div></footer>
+<a class="wa" href="https://wa.me/18184833081" rel="noopener" aria-label="Message Guy on WhatsApp"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg></a>
+
+<div class="pv" role="group" aria-label="Motion level" dir="rtl" lang="he">
+ <span>תצוגה מקדימה 2</span>
+ <button type="button" class="re" aria-label="הצג שוב מההתחלה" title="הצג שוב מההתחלה">↻ מההתחלה</button>
+</div>
+<div class="cur" aria-hidden="true"></div><div class="dot" aria-hidden="true"></div>
+
+<script src="js/lenis.min.js"></script>
+<script>
+{
+const R=document.documentElement, rich=R.dataset.motion==='rich', still=R.classList.contains('rm');
+const finePointer=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const mobile=innerWidth<760;
+
+/* preview switch */
+const store=m=>{try{sessionStorage.setItem('gg-motion',m)}catch(e){}};
+for(const b of document.querySelectorAll('.pv [data-m]')){
+ b.setAttribute('aria-pressed',String(b.dataset.m===R.dataset.motion));
+ b.addEventListener('click',()=>{store(b.dataset.m);scrollTo(0,0);location.hash=b.dataset.m;location.reload();});
+}
+document.querySelector('.pv .re').addEventListener('click',()=>{scrollTo(0,0);location.hash=R.dataset.motion;location.reload();});
+history.scrollRestoration='manual';
+
+/* form disabled in preview */
+const f=document.getElementById('f'), hf=document.getElementById('hf'), hfo=document.getElementById('hfo');
+hf.addEventListener('change',()=>{hfo.hidden=hf.value!=='Other';});
+f.addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').style.display='block';});
+
+/* split headline into letters */
+const h1=document.querySelector('h1.split');
+if(!still){
+ const t=h1.textContent; h1.setAttribute('aria-label',t); h1.textContent='';
+ const line=document.createElement('span'); line.className='ln'; line.setAttribute('aria-hidden','true');
+ [...t].forEach((c,i)=>{const s=document.createElement('span');s.className='ch';s.textContent=c===' '?' ':c;
+  s.style.transitionDelay=(rich?i*0.045:i*0.018)+'s';line.appendChild(s);});
+ h1.appendChild(line);
+}
+/* intro paragraph: words (rich lights them by scroll) */
+const wp=document.querySelector('.words'); let words=[];
+if(!still){
+ if(rich){
+  const t=wp.textContent.trim(); wp.setAttribute('aria-label',t); wp.textContent='';
+  t.split(' ').forEach((w,i,a)=>{const s=document.createElement('span');s.className='wd';s.setAttribute('aria-hidden','true');s.textContent=w+(i<a.length-1?' ':'');wp.appendChild(s);words.push(s);});
+ } else { wp.classList.add('up','rv'); }
+}
+
+/* staggered siblings */
+
+
+/* page-load sequence */
+const start=()=>{
+ if(still){R.classList.add('ready');return;}
+ R.classList.add('go');
+ const hold=rich?1150:650;
+ setTimeout(()=>{R.classList.add('lift');R.classList.add('ready');
+   document.querySelectorAll('.hero .ch').forEach(c=>c.style.transitionDelay=(parseFloat(c.style.transitionDelay)+(rich?.35:.1))+'s');
+   requestAnimationFrame(()=>h1.classList.add('in'));
+   document.querySelectorAll('.hero .hl').forEach((el,i)=>{(el.classList.contains('up')?el:el.firstElementChild).style.transitionDelay=((rich?.9:.35)+i*.18)+'s';el.classList.add('in');});
+ },hold);
+ setTimeout(()=>R.classList.remove('loading','go','lift'),hold+1100);
+ setTimeout(()=>document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager'),hold+1500);
+};
+const img=document.querySelector('.hero img');
+const fontsOk=document.fonts?document.fonts.ready:Promise.resolve();
+Promise.race([Promise.all([fontsOk,img.decode?img.decode().catch(()=>{}):0]),new Promise(r=>setTimeout(r,1500))]).then(start);
+
+/* reveal on scroll */
+if(!still){
+ const step=rich?.09:.06;
+ const io=new IntersectionObserver(es=>{let k=0;for(const e of es)if(e.isIntersecting){const t=e.target;io.unobserve(t);if(t.matches('.unveil')){const im=t.querySelector('img');const go=()=>t.classList.add('in');if(im.complete)go();else{im.loading='eager';im.addEventListener('load',go,{once:true});im.addEventListener('error',go,{once:true});setTimeout(go,3000);}continue;}if(!t.matches('.rule'))t.style.transitionDelay=Math.min(k++*step,.5)+'s';t.classList.add('in');}},{rootMargin:'0px 0px -12% 0px'});
+ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+
+/* scroll-linked: hero parallax, header, in-frame parallax, word light, drift */
+const hd=document.getElementById('hd'), ph=document.querySelector('.hero .ph'), hw=document.getElementById('hw'), shade=document.querySelector('.hero .shade');
+const pars=[...document.querySelectorAll('.par')], drift=document.querySelector('.drift');
+let lastY=scrollY, ticking=false;
+const frame=()=>{
+ ticking=false;
+ const y=scrollY, vh=innerHeight, heroH=vh;
+ hd.classList.toggle('solid',y>heroH-90);
+ if(rich&&!still){hd.classList.toggle('away',y>heroH&&y>lastY+2&&!hd.matches(':focus-within'));if(y<lastY-2)hd.classList.remove('away');}
+ lastY=y;
+ if(still)return;
+ if(y<heroH*1.1){
+  const k=rich?(mobile?.22:.32):(mobile?.1:.16);
+  ph.style.transform=`translate3d(0,${y*k}px,0)`;
+  if(rich){hw.style.transform=`translate3d(0,${y*-.12}px,0)`;hw.style.opacity=String(Math.max(0,1-y/(heroH*.45)));shade.style.opacity=String(Math.min(.55,y/heroH*.6));}
+ }
+ const amt=rich?1:.45;
+ for(const p of pars){const r=p.parentElement.getBoundingClientRect(); if(r.bottom<0||r.top>vh)continue;
+  const t=((r.top+r.height/2)-vh/2)/vh; p.style.transform=`translate3d(0,${(t*-6*amt).toFixed(2)}%,0)`;}
+ if(rich&&drift&&!mobile){const r=drift.getBoundingClientRect(); if(r.top<vh&&r.bottom>0){drift.style.transform=`translate3d(0,${(((r.top+r.height/2)-vh/2)*.08).toFixed(1)}px,0)`;}}
+ if(words.length){const r=wp.getBoundingClientRect(); const p=Math.min(1,Math.max(0,(vh*.88-r.top)/(r.height+vh*.4)));
+  const n=words.length*p; words.forEach((w,i)=>{w.style.opacity=String(.16+.84*Math.min(1,Math.max(0,n-i)));});}
+};
+const onScroll=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame);}};
+addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll); frame();
+
+
+/* ---- v2: word-split headings ---- */
+if(!still){for(const h of document.querySelectorAll('.split2')){
+ const t=h.textContent.trim(); h.setAttribute('aria-label',t); h.textContent='';
+ t.split(' ').forEach((w,i,a)=>{const o=document.createElement('span');o.className='wds';o.setAttribute('aria-hidden','true');
+  const s=document.createElement('span');s.textContent=w;s.style.transitionDelay=(i*.08)+'s';o.appendChild(s);h.appendChild(o);if(i<a.length-1)h.appendChild(document.createTextNode(' '));});
+}}
+
+/* ---- v2: smooth scroll on desktop (Lenis, self-hosted) ---- */
+let lenis=null;
+if(!still&&finePointer&&window.Lenis){
+ lenis=new Lenis({lerp:.085,wheelMultiplier:.95,smoothWheel:true});
+ const raf=t=>{lenis.raf(t);requestAnimationFrame(raf);};requestAnimationFrame(raf);
+ lenis.on('scroll',()=>onScrollV2());
+}
+for(const a of document.querySelectorAll('a[href^="#"]')){a.addEventListener('click',e=>{const id=a.getAttribute('href');const t=id==='#top'?0:document.querySelector(id);if(t===null)return;e.preventDefault();
+ if(lenis)lenis.scrollTo(t,{offset:id==='#top'?0:-66,duration:1.6,easing:x=>1-Math.pow(1-x,4)});else (t===0?scrollTo({top:0,behavior:still?'auto':'smooth'}):t.scrollIntoView({behavior:still?'auto':'smooth'}));});}
+
+/* ---- v2: film opens up as it comes into view ---- */
+const film=document.getElementById('film'), fv=film.querySelector('video');
+const fio=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){const pr=fv.play();if(pr)pr.catch(()=>{});}else fv.pause();}},{threshold:.15});
+fio.observe(film);
+/* ---- v2: gallery ---- */
+const pin=document.querySelector('.pin'), track=document.querySelector('.track'), cards=[...track.children], gp=document.querySelector('.prog');
+const pinned=()=>getComputedStyle(document.querySelector('.stick')).position==='sticky';
+let travel=0;
+const sizePin=()=>{if(!pinned()){pin.style.removeProperty('--pinh');track.style.transform='';return;}
+ travel=Math.max(0,track.scrollWidth-innerWidth+Math.min(56,innerWidth*.05)); pin.style.setProperty('--pinh',(travel+innerHeight*1.15)+'px');};
+const light=()=>{const vw=innerWidth;for(const c of cards){const r=c.getBoundingClientRect();c.classList.toggle('lit',Math.abs(r.left+r.width/2-vw/2)<Math.max(r.width*.55,vw*.16));}};
+track.addEventListener('scroll',()=>requestAnimationFrame(light),{passive:true});
+const step=()=>cards[0].getBoundingClientRect().width+24;
+document.querySelector('.mn .pr').addEventListener('click',()=>track.scrollBy({left:-step(),behavior:still?'auto':'smooth'}));
+document.querySelector('.mn .nx').addEventListener('click',()=>track.scrollBy({left:step(),behavior:still?'auto':'smooth'}));
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();track.scrollBy({left:step(),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();track.scrollBy({left:-step(),behavior:'smooth'})}});
+function onScrollV2(){
+ const vh=innerHeight;
+ const fr=film.getBoundingClientRect();
+ if(fr.top<vh&&fr.bottom>0&&!still){
+  const p=Math.min(1,Math.max(0,(vh-fr.top)/(vh*.95)));
+  const e=1-Math.pow(1-p,2.2), m=mobile?.5:1;
+  film.style.setProperty('--fx',((1-e)*16*m).toFixed(2)+'%');film.style.setProperty('--fy',((1-e)*14*m).toFixed(2)+'%');
+  film.style.setProperty('--fs',(1+(1-e)*.12).toFixed(3));film.style.setProperty('--fo',Math.min(1,Math.max(0,(p-.7)/.25)).toFixed(2));
+ }
+ if(pinned()&&!still){const r=pin.getBoundingClientRect();const span=pin.offsetHeight-vh;const g=Math.min(1,Math.max(0,-r.top/span));
+  track.style.transform=`translate3d(${(-g*travel).toFixed(1)}px,0,0)`;gp.style.setProperty('--gp',g.toFixed(4));}
+ light();
+}
+addEventListener('scroll',()=>{if(!lenis)requestAnimationFrame(onScrollV2);},{passive:true});
+addEventListener('resize',()=>{sizePin();onScrollV2();});
+sizePin();onScrollV2();
+addEventListener('load',()=>{sizePin();onScrollV2();});
+
+/* custom cursor + magnetic button (rich, mouse only) */
+if(rich&&!still&&finePointer){
+ const cur=document.querySelector('.cur'), dot=document.querySelector('.dot');
+ let mx=-100,my=-100,cx=-100,cy=-100;
+ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate3d(${mx}px,${my}px,0)`;},{passive:true});
+ document.addEventListener('pointerleave',()=>{cur.classList.add('hide');dot.classList.add('hide');});
+ document.addEventListener('pointerenter',()=>{cur.classList.remove('hide');dot.classList.remove('hide');});
+ const loop=()=>{cx+=(mx-cx)*.16;cy+=(my-cy)*.16;cur.style.transform=`translate3d(${cx}px,${cy}px,0)`;requestAnimationFrame(loop);}; loop();
+ document.addEventListener('pointerover',e=>{const t=e.target;const onFilm=!!t.closest('#film');cur.classList.toggle('lbl',onFilm);cur.dataset.l=onFilm?'Watch':'';cur.classList.toggle('big',!onFilm&&!!t.closest('a,button,select,input,textarea,figure.zoom,.card'));});
+ for(const m of document.querySelectorAll('.mag')){
+  m.addEventListener('pointermove',e=>{const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`;});
+  m.addEventListener('pointerleave',()=>{m.style.transform='';});
+  m.style.transition='transform .6s cubic-bezier(.22,.7,.1,1), color .55s, border-color .55s';
+ }
+}
+}
+</script>
+</body>
+</html>
