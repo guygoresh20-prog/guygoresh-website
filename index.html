@@ -146,6 +146,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .fl{display:flex;flex-wrap:wrap;gap:22px}.fl a{transition:color .3s}.fl a:hover{color:var(--ink)}
 .social{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px;font-size:14px}.social a{padding-bottom:2px}
 .review{margin-top:22px;font-size:14px}
+.book{margin-top:30px}.book p{font-size:14px;margin:0 0 14px;opacity:.75}
 .social a,.fl a,.contact a,nav a{display:inline-block;padding:10px 0}
 .wa{position:fixed;right:20px;bottom:20px;z-index:9;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--ivory);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:transform .5s var(--ease),background .3s,opacity .8s var(--ease)}
 html .wa:hover{background:#2a2724;transform:translateY(-3px)}
@@ -361,6 +362,7 @@ html.rm .film .frame{clip-path:none}html.rm .film .cap{opacity:1;transform:none}
      <a href="tel:+18184833081">818 483 3081</a><br>
      <a href="mailto:guygoresh20@gmail.com">guygoresh20@gmail.com</a><br>
     </div>
+    <div class="book up rv"><p>Prefer to choose a time?</p><a class="btn" id="bookcall" href="https://calendly.com/guygoresh20/15-minute-call-with-guy-goresh" target="_blank" rel="noopener">Book a 15-minute call</a></div>
     <div class="social up rv">
      <a href="https://wa.me/18184833081" rel="noopener">WhatsApp</a>
      <a href="https://www.instagram.com/guy.goresh/" rel="noopener">Instagram</a>
@@ -570,5 +572,6 @@ if(rich&&!still&&finePointer){
  });
 }
 </script>
+<script>document.getElementById("bookcall").addEventListener("click",function(){if(window.gtag)gtag("event","book_call_click");});</script>
 </body>
 </html>
