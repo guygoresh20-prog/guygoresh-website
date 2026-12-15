@@ -131,7 +131,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
    <div class="label">New York City &middot; Long Island &middot; New Jersey</div>
    <h1>Jewish Wedding Singer in New York</h1>
    <p class="sub">Guy Goresh sings your chuppah live, in Hebrew and English, at New York weddings.</p>
-   <div class="acts"><a class="btn solid" href="/#contact">Check your date</a><a class="btn" id="bookcall" href="https://calendly.com/guygoresh20/15-minute-call-with-guy-goresh" target="_blank" rel="noopener">Book a 15-minute call</a></div>
+   <div class="acts"><a class="btn solid" href="#v" id="hearny">&#9654;&ensp;Hear Guy sing</a><a class="btn" href="/#contact">Check your date</a><a class="btn" id="bookcall" href="https://calendly.com/guygoresh20/15-minute-call-with-guy-goresh" target="_blank" rel="noopener">Book a 15-minute call</a></div>
    <div class="proof"><a href="https://maps.google.com/maps?cid=845074404662327005" rel="noopener">5.0 on Google reviews</a><span>Israeli chuppah singer</span><span>Hebrew &amp; English</span></div>
   </div>
  </section>
@@ -197,7 +197,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap narrow">
    <h2>Marrying in New York?</h2>
    <p>Share your date and venue, and Guy will call you to talk through the music.</p>
-   <div class="acts"><a class="btn solid" href="/#contact">Check your date</a><a class="btn" href="https://calendly.com/guygoresh20/15-minute-call-with-guy-goresh" target="_blank" rel="noopener">Book a 15-minute call</a></div>
+   <div class="acts"><a class="btn solid" href="#v" id="hearny">&#9654;&ensp;Hear Guy sing</a><a class="btn" href="/#contact">Check your date</a><a class="btn" href="https://calendly.com/guygoresh20/15-minute-call-with-guy-goresh" target="_blank" rel="noopener">Book a 15-minute call</a></div>
   </div>
  </section>
 </main>
@@ -205,7 +205,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <footer><div class="wrap"><span><img class="flogo" src="/img/brand/wordmark-tagline-ink.svg" alt="Guy Goresh, Wedding Singer" loading="lazy">© 2026 Guy Goresh · Los Angeles</span><span class="fl"><a href="/chuppah-songs/">Chuppah songs</a><a href="/weddings-across-the-us/">Weddings across the US</a><a href="/new-york/">New York</a><a href="/privacy/">Privacy</a><a href="https://wa.me/18184833081" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/guy.goresh/" rel="noopener">Instagram</a><a href="https://www.youtube.com/@tlvband-guygoresh3478" rel="noopener">YouTube</a><a href="https://www.facebook.com/704066616284181" rel="noopener">Facebook</a><a href="https://search.google.com/local/writereview?placeid=ChIJ4YXjM9mbwoAR3TaskrFOugs" rel="noopener">Google review</a></span></div></footer>
 
 <script>
+document.getElementById('hearny').addEventListener('click',function(e){
+ var b=document.querySelector('#v button');if(!b)return;e.preventDefault();
+ document.getElementById('v').scrollIntoView({behavior:'smooth',block:'center'});b.click();
+});
 document.querySelector('#v button').addEventListener('click',function(){
+ if(window.gtag)gtag('event','video_play',{video_title:'Boee Beshalom',location:'new_york'});
  var f=document.createElement('iframe');
  f.src='https://www.youtube-nocookie.com/embed/'+this.dataset.id+'?autoplay=1&rel=0&modestbranding=1';
  f.title='Guy Goresh singing at the chuppah';

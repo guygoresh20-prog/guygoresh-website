@@ -73,6 +73,19 @@ nav a:after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;ba
 nav a:hover{opacity:1}nav a:hover:after{transform:scaleX(1);transform-origin:left}
 @media(max-width:720px){nav a:not(:last-child){display:none}}
 
+/* Hear Guy sing: hero play button + sound lightbox */
+.hero .acts{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px}
+.hear{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:14px;color:var(--ivory);font:400 14px/1 Inter,sans-serif;letter-spacing:.04em}
+.hear .ring{width:52px;height:52px;border:1px solid rgba(245,241,234,.85);border-radius:50%;display:grid;place-items:center;transition:background .4s,color .4s}
+.hear .ring svg{margin-left:3px}
+.hear:hover .ring,.hear:focus-visible .ring{background:var(--ivory);color:var(--ink)}
+.hear:focus-visible{outline:1px solid var(--ivory);outline-offset:6px}
+dialog.lb{border:0;padding:0;background:transparent;width:min(1100px,94vw);max-width:none;overflow:visible}
+dialog.lb::backdrop{background:rgba(10,9,8,.9)}
+dialog.lb .fr{position:relative;aspect-ratio:16/9;background:#000}
+dialog.lb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+dialog.lb .x{all:unset;cursor:pointer;position:absolute;right:0;top:-44px;color:var(--ivory);font:400 13px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:10px 0}
+dialog.lb .x:focus-visible{outline:1px solid var(--ivory)}
 /* Hero */
 .hero{position:relative;height:100svh;min-height:620px;color:var(--ivory);background:#1a1816;overflow:hidden}
 .hero .ph{position:absolute;inset:-6% 0 0;will-change:transform}
@@ -302,7 +315,7 @@ html.rm .film .frame{clip-path:none}html.rm .film .cap{opacity:1;transform:none}
    <p class="up hl" style="font:400 12.5px/1.4 Inter,sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 14px;opacity:.9">Jewish &amp; Israeli wedding singer &middot; Los Angeles</p>
    <h1 class="split" data-delay="0">Guy Goresh</h1>
    <p class="ln hl"><span>Live vocals for the chuppah, and the celebration that follows.</span></p>
-   <div class="up hl"><a class="btn light mag" href="#contact">Inquire about your date</a></div>
+   <div class="up hl acts"><a class="btn light mag" href="#contact">Inquire about your date</a><button type="button" class="hear" id="hear" data-id="S6gzuzD-c1c" aria-label="Hear Guy sing: Erev Shel Shoshanim, live under the chuppah (plays with sound)"><span class="ring"><svg width="14" height="16" viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1l16 9-16 9z" fill="currentColor"/></svg></span><span>Hear Guy sing</span></button></div>
   </div>
   <div class="cue" aria-hidden="true"></div>
  </section>
@@ -605,5 +618,22 @@ if(rich&&!still&&finePointer){
 }
 </script>
 <script>document.getElementById("bookcall").addEventListener("click",function(){if(window.gtag)gtag("event","book_call_click");});</script>
+<script>
+/* Hear Guy sing: plays with sound after the visitor taps (browsers allow sound only after a tap) */
+(function(){var b=document.getElementById('hear');if(!b)return;
+ var d=document.createElement('dialog');d.className='lb';d.setAttribute('aria-label','Guy Goresh singing Erev Shel Shoshanim live under the chuppah');
+ d.innerHTML='<button type="button" class="x">Close</button><div class="fr"></div>';document.body.appendChild(d);
+ var fr=d.querySelector('.fr');
+ function close(){fr.innerHTML='';if(d.open)d.close();}
+ b.addEventListener('click',function(){
+  fr.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Guy Goresh singing Erev Shel Shoshanim live under the chuppah" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+  if(d.showModal)d.showModal();else d.setAttribute('open','');
+  if(window.gtag)gtag('event','video_play',{video_title:'Erev Shel Shoshanim',location:'home_hero'});
+ });
+ d.querySelector('.x').addEventListener('click',close);
+ d.addEventListener('click',function(e){if(e.target===d)close();});
+ d.addEventListener('close',function(){fr.innerHTML='';});
+})();
+</script>
 </body>
 </html>
