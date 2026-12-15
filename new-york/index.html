@@ -145,7 +145,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
      <span class="cap">Guy Goresh, live at the chuppah<small>Boee Be&rsquo;shalom</small></span></span>
    </button>
   </div>
-  <p class="note">Recorded live at a wedding ceremony. More ceremonies on the <a href="/chuppah-songs/" style="border-bottom:1px solid var(--line)">chuppah songs</a> page.</p>
+  <p class="note">Recorded live at a wedding ceremony. Also hear <a href="#v" id="sl" style="border-bottom:1px solid var(--line)">Shir LaMaalot</a>. More ceremonies on the <a href="/chuppah-songs/" style="border-bottom:1px solid var(--line)">chuppah songs</a> page.</p>
  </div>
 
  <section class="body">
@@ -208,6 +208,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 document.getElementById('hearny').addEventListener('click',function(e){
  var b=document.querySelector('#v button');if(!b)return;e.preventDefault();
  document.getElementById('v').scrollIntoView({behavior:'smooth',block:'center'});b.click();
+});
+document.getElementById('sl').addEventListener('click',function(e){
+ e.preventDefault();var v=document.getElementById('v'),f=v.querySelector('iframe')||v.querySelector('button');
+ var n=document.createElement('iframe');n.src='https://www.youtube-nocookie.com/embed/aTL1ZuC-2yc?autoplay=1&rel=0&modestbranding=1';
+ n.title='Guy Goresh singing Shir LaMaalot at the chuppah';n.allow='autoplay; encrypted-media; picture-in-picture';n.allowFullscreen=true;
+ f.replaceWith(n);v.scrollIntoView({behavior:'smooth',block:'center'});
+ if(window.gtag)gtag('event','video_play',{video_title:'Shir LaMaalot',location:'new_york'});
 });
 document.querySelector('#v button').addEventListener('click',function(){
  if(window.gtag)gtag('event','video_play',{video_title:'Boee Beshalom',location:'new_york'});

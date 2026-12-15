@@ -86,6 +86,10 @@ dialog.lb .fr{position:relative;aspect-ratio:16/9;background:#000}
 dialog.lb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 dialog.lb .x{all:unset;cursor:pointer;position:absolute;right:0;top:-44px;color:var(--ivory);font:400 13px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:10px 0}
 dialog.lb .x:focus-visible{outline:1px solid var(--ivory)}
+dialog.lb .songs{display:flex;gap:26px;margin-top:16px}
+dialog.lb .songs button{all:unset;cursor:pointer;color:rgba(245,241,234,.6);font:400 13px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:6px 0;border-bottom:1px solid transparent}
+dialog.lb .songs button[aria-pressed=true]{color:var(--ivory);border-color:var(--ivory)}
+dialog.lb .songs button:focus-visible{outline:1px solid var(--ivory);outline-offset:4px}
 /* Hero */
 .hero{position:relative;height:100svh;min-height:620px;color:var(--ivory);background:#1a1816;overflow:hidden}
 .hero .ph{position:absolute;inset:-6% 0 0;will-change:transform}
@@ -315,7 +319,7 @@ html.rm .film .frame{clip-path:none}html.rm .film .cap{opacity:1;transform:none}
    <p class="up hl" style="font:400 12.5px/1.4 Inter,sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 14px;opacity:.9">Jewish &amp; Israeli wedding singer &middot; Los Angeles</p>
    <h1 class="split" data-delay="0">Guy Goresh</h1>
    <p class="ln hl"><span>Live vocals for the chuppah, and the celebration that follows.</span></p>
-   <div class="up hl acts"><a class="btn light mag" href="#contact">Inquire about your date</a><button type="button" class="hear" id="hear" data-id="S6gzuzD-c1c" aria-label="Hear Guy sing: Erev Shel Shoshanim, live under the chuppah (plays with sound)"><span class="ring"><svg width="14" height="16" viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1l16 9-16 9z" fill="currentColor"/></svg></span><span>Hear Guy sing</span></button></div>
+   <div class="up hl acts"><a class="btn light mag" href="#contact">Inquire about your date</a><button type="button" class="hear" id="hear" data-id="Keu45kWjbVM" aria-label="Hear Guy sing: Boee Beshalom, live under the chuppah (plays with sound)"><span class="ring"><svg width="14" height="16" viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1l16 9-16 9z" fill="currentColor"/></svg></span><span>Hear Guy sing</span></button></div>
   </div>
   <div class="cue" aria-hidden="true"></div>
  </section>
@@ -621,15 +625,17 @@ if(rich&&!still&&finePointer){
 <script>
 /* Hear Guy sing: plays with sound after the visitor taps (browsers allow sound only after a tap) */
 (function(){var b=document.getElementById('hear');if(!b)return;
- var d=document.createElement('dialog');d.className='lb';d.setAttribute('aria-label','Guy Goresh singing Erev Shel Shoshanim live under the chuppah');
- d.innerHTML='<button type="button" class="x">Close</button><div class="fr"></div>';document.body.appendChild(d);
- var fr=d.querySelector('.fr');
+ var S=[{id:'Keu45kWjbVM',t:'Boee Beshalom'},{id:'aTL1ZuC-2yc',t:'Shir LaMaalot'}];
+ var d=document.createElement('dialog');d.className='lb';d.setAttribute('aria-label','Guy Goresh singing live under the chuppah');
+ d.innerHTML='<button type="button" class="x">Close</button><div class="fr"></div><div class="songs">'+S.map(function(x,i){return '<button type="button" data-i="'+i+'">'+x.t+'</button>'}).join('')+'</div>';document.body.appendChild(d);
+ var fr=d.querySelector('.fr'),tabs=d.querySelectorAll('.songs button');
+ function play(i){var x=S[i];
+  fr.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+x.id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Guy Goresh singing '+x.t+' live under the chuppah" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+  tabs.forEach(function(t,j){t.setAttribute('aria-pressed',j===i?'true':'false')});
+  if(window.gtag)gtag('event','video_play',{video_title:x.t,location:'home_hero'});}
  function close(){fr.innerHTML='';if(d.open)d.close();}
- b.addEventListener('click',function(){
-  fr.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Guy Goresh singing Erev Shel Shoshanim live under the chuppah" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-  if(d.showModal)d.showModal();else d.setAttribute('open','');
-  if(window.gtag)gtag('event','video_play',{video_title:'Erev Shel Shoshanim',location:'home_hero'});
- });
+ b.addEventListener('click',function(){if(d.showModal)d.showModal();else d.setAttribute('open','');play(0);});
+ tabs.forEach(function(t){t.addEventListener('click',function(){play(+t.dataset.i)})});
  d.querySelector('.x').addEventListener('click',close);
  d.addEventListener('click',function(e){if(e.target===d)close();});
  d.addEventListener('close',function(){fr.innerHTML='';});
