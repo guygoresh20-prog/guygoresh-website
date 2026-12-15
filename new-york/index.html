@@ -140,14 +140,27 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
  <div class="wrap">
   <div class="video" id="v">
-   <button type="button" aria-label="Play Guy Goresh singing Boee Beshalom at the chuppah (with sound)">
-    <picture><source media="(max-width:600px)" srcset="/img/l-portrait.webp" type="image/webp"><source media="(max-width:600px)" srcset="/img/l-portrait.jpg"><source srcset="/img/l-hero2.webp" type="image/webp"><img src="/img/l-hero2.jpg" alt="Guy Goresh singing at a Jewish wedding ceremony" loading="lazy" width="2000" height="1391"></picture>
+   <button type="button" aria-label="Play Guy Goresh singing Erev Shel Shoshanim at the chuppah (with sound)">
+    <picture><source media="(max-width:600px)" srcset="/img/l-portrait.webp" type="image/webp"><source media="(max-width:600px)" srcset="/img/l-portrait.jpg"><source srcset="/img/songs/erev-poster.webp" type="image/webp"><img src="/img/songs/erev-poster.jpg" alt="Guy Goresh singing Erev Shel Shoshanim at a Jewish wedding ceremony" loading="lazy" width="1280" height="720"></picture>
     <span class="shade"></span>
     <span class="play"><span class="ring"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1l16 9-16 9z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
-     <span class="cap">Guy Goresh, live at the chuppah<small>Boee Be&rsquo;shalom</small></span></span>
+     <span class="cap">Guy Goresh, live at the chuppah<small>Erev Shel Shoshanim</small></span></span>
    </button>
   </div>
   <p class="note">Recorded live at a wedding ceremony. Also hear <a href="#v" id="sl" style="border-bottom:1px solid var(--line)">Shir LaMaalot</a>. More ceremonies on the <a href="/chuppah-songs/" style="border-bottom:1px solid var(--line)">chuppah songs</a> page.</p>
+<script>
+/* Hear Guy sing = Erev Shel Shoshanim video (Guy 2026-12-15 23:07Z). Capture-phase handler so it wins over the reel player below. */
+(function(){var v=document.getElementById('v');if(!v)return;
+ function yt(){var b=v.querySelector('button');if(!b)return;var f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/S6gzuzD-c1c?autoplay=1&rel=0&modestbranding=1&playsinline=1';f.title='Guy Goresh singing Erev Shel Shoshanim live under the chuppah';
+  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';
+  b.replaceWith(f);if(window.gtag)gtag('event','video_play',{video_title:'Erev Shel Shoshanim',location:location.pathname});}
+ document.addEventListener('click',function(e){var sl=e.target.closest&&e.target.closest('#sl');if(sl){var fi=v.querySelector('iframe');if(fi){var ph=document.createElement('button');ph.type='button';ph.hidden=true;fi.replaceWith(ph);}return;}
+  var t=e.target.closest&&e.target.closest('#v button,#hearny,.hearny,#hear');if(!t)return;
+  if(t.matches('#hearny,.hearny,#hear')){e.preventDefault();v.scrollIntoView({behavior:'smooth',block:'center'});}
+  if(!v.querySelector('button'))return;e.stopPropagation();yt();},true);
+})();
+</script>
  </div>
 
  <section class="body">
