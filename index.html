@@ -80,12 +80,17 @@ nav a:hover{opacity:1}nav a:hover:after{transform:scaleX(1);transform-origin:lef
 .hear .ring svg{margin-left:3px}
 .hear:hover .ring,.hear:focus-visible .ring{background:var(--ivory);color:var(--ink)}
 .hear:focus-visible{outline:1px solid var(--ivory);outline-offset:6px}
-dialog.lb{border:0;padding:0;background:transparent;width:min(1100px,94vw);max-width:none;overflow:visible}
+dialog.lb{border:0;padding:0;background:transparent;width:min(420px,92vw,calc(78vh * 9 / 16));max-width:none;overflow:visible}
 dialog.lb::backdrop{background:rgba(10,9,8,.9)}
-dialog.lb .fr{position:relative;aspect-ratio:16/9;background:#000}
+dialog.lb .fr{position:relative;aspect-ratio:9/16;background:#000}
+dialog.lb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 dialog.lb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 dialog.lb .x{all:unset;cursor:pointer;position:absolute;right:0;top:-44px;color:var(--ivory);font:400 13px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:10px 0}
 dialog.lb .x:focus-visible{outline:1px solid var(--ivory)}
+dialog.lb .songs{display:flex;justify-content:center;gap:26px;margin-top:16px}
+dialog.lb .songs button{all:unset;cursor:pointer;white-space:nowrap;color:rgba(245,241,234,.6);font:400 13px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:6px 0;border-bottom:1px solid transparent}
+dialog.lb .songs button[aria-pressed=true]{color:var(--ivory);border-color:var(--ivory)}
+dialog.lb .songs button:focus-visible{outline:1px solid var(--ivory);outline-offset:4px}
 /* Hero */
 .hero{position:relative;height:100svh;min-height:620px;color:var(--ivory);background:#1a1816;overflow:hidden}
 .hero .ph{position:absolute;inset:-6% 0 0;will-change:transform}
@@ -315,7 +320,7 @@ html.rm .film .frame{clip-path:none}html.rm .film .cap{opacity:1;transform:none}
    <p class="up hl" style="font:400 12.5px/1.4 Inter,sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 14px;opacity:.9">Jewish &amp; Israeli wedding singer &middot; Los Angeles</p>
    <h1 class="split" data-delay="0">Guy Goresh</h1>
    <p class="ln hl"><span>Live vocals for the chuppah, and the celebration that follows.</span></p>
-   <div class="up hl acts"><a class="btn light mag" href="#contact">Inquire about your date</a><button type="button" class="hear" id="hear" data-id="S6gzuzD-c1c" aria-label="Hear Guy sing: Erev Shel Shoshanim, live under the chuppah (plays with sound)"><span class="ring"><svg width="14" height="16" viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1l16 9-16 9z" fill="currentColor"/></svg></span><span>Hear Guy sing</span></button></div>
+   <div class="up hl acts"><a class="btn light mag" href="#contact">Inquire about your date</a><button type="button" class="hear" id="hear" aria-label="Hear Guy sing: Boee Beshalom, live under the chuppah (plays with sound)"><span class="ring"><svg width="14" height="16" viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1l16 9-16 9z" fill="currentColor"/></svg></span><span>Hear Guy sing</span></button></div>
   </div>
   <div class="cue" aria-hidden="true"></div>
  </section>
@@ -619,20 +624,22 @@ if(rich&&!still&&finePointer){
 </script>
 <script>document.getElementById("bookcall").addEventListener("click",function(){if(window.gtag)gtag("event","book_call_click");});</script>
 <script>
-/* Hear Guy sing: plays with sound after the visitor taps (browsers allow sound only after a tap) */
+/* Hear Guy sing: plays the Reels with sound after the visitor taps (browsers allow sound only after a tap) */
 (function(){var b=document.getElementById('hear');if(!b)return;
- var d=document.createElement('dialog');d.className='lb';d.setAttribute('aria-label','Guy Goresh singing Erev Shel Shoshanim live under the chuppah');
- d.innerHTML='<button type="button" class="x">Close</button><div class="fr"></div>';document.body.appendChild(d);
- var fr=d.querySelector('.fr');
- function close(){fr.innerHTML='';if(d.open)d.close();}
- b.addEventListener('click',function(){
-  fr.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Guy Goresh singing Erev Shel Shoshanim live under the chuppah" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-  if(d.showModal)d.showModal();else d.setAttribute('open','');
-  if(window.gtag)gtag('event','video_play',{video_title:'Erev Shel Shoshanim',location:'home_hero'});
- });
+ var S=[{f:'boee-beshalom',t:'Boee Beshalom'},{f:'shir-lamaalot',t:'Shir LaMaalot'}];
+ var d=document.createElement('dialog');d.className='lb';d.setAttribute('aria-label','Guy Goresh singing live under the chuppah');
+ d.innerHTML='<button type="button" class="x">Close</button><div class="fr"><video controls playsinline preload="none"></video></div><div class="songs">'+S.map(function(x,i){return '<button type="button" data-i="'+i+'">'+x.t+'</button>'}).join('')+'</div>';document.body.appendChild(d);
+ var v=d.querySelector('video'),tabs=d.querySelectorAll('.songs button');
+ function play(i){var x=S[i];v.poster='/media/reels/'+x.f+'.jpg';v.src='/media/reels/'+x.f+'.mp4';v.setAttribute('aria-label','Guy Goresh singing '+x.t+' live under the chuppah');v.muted=false;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
+  tabs.forEach(function(t,j){t.setAttribute('aria-pressed',j===i?'true':'false')});
+  if(window.gtag)gtag('event','video_play',{video_title:x.t,location:'home_hero'});}
+ v.addEventListener('ended',function(){var i=+d.querySelector('.songs [aria-pressed=true]').dataset.i;if(i<S.length-1)play(i+1);});
+ function close(){v.pause();if(d.open)d.close();}
+ b.addEventListener('click',function(){if(d.showModal)d.showModal();else d.setAttribute('open','');play(0);});
+ tabs.forEach(function(t){t.addEventListener('click',function(){play(+t.dataset.i)})});
  d.querySelector('.x').addEventListener('click',close);
  d.addEventListener('click',function(e){if(e.target===d)close();});
- d.addEventListener('close',function(){fr.innerHTML='';});
+ d.addEventListener('close',function(){v.pause();});
 })();
 </script>
 </body>
