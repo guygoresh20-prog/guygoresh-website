@@ -383,7 +383,7 @@ new IntersectionObserver(es=>{atForm=es[0].isIntersecting;upd();},{threshold:.15
 const f=document.getElementById('f'),btn=f.querySelector('button'),sent=document.getElementById('sent'),T0=Date.now();
 let st={};try{st=JSON.parse(localStorage.getItem('gg_trk')||sessionStorage.getItem('gg_trk')||'{}')}catch(e){}
 const q=new URLSearchParams(location.search);
-['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','gbraid','wbraid','msclkid','fbclid'].forEach(k=>{if(!st[k]&&q.get(k))st[k]=q.get(k).slice(0,200);});
+const K=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','gbraid','wbraid','msclkid','fbclid'];if(K.some(k=>q.get(k))){st={};K.forEach(k=>{if(q.get(k))st[k]=q.get(k).slice(0,200);});}
 if(!st.landing_page&&Object.keys(st).length)st.landing_page=PAGE;
 Object.keys(st).forEach(k=>{const i=f.querySelector('input[type=hidden][name="'+k+'"]');if(i)i.value=String(st[k]).slice(0,200);});
 const hf=document.getElementById('hf'),hfo=document.getElementById('hfo');hf.addEventListener('change',()=>{hfo.hidden=hf.value!=='Other';});
