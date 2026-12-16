@@ -133,7 +133,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
    <div class="label">New York City &middot; Long Island &middot; New Jersey</div>
    <h1>Jewish Wedding Singer in New York</h1>
    <p class="sub">Guy Goresh sings your chuppah live, in Hebrew and English, at New York weddings.</p>
-   <div class="acts"><a class="btn solid hearny" href="#v">&#9654;&ensp;Hear Guy sing</a><a class="btn" href="/#contact">Check your date</a><a class="btn tel" href="tel:+18184833081">Call 818 483 3081</a><a class="btn" id="bookcall" href="https://calendly.com/guygoresh20/15-minute-call-with-guy-goresh" target="_blank" rel="noopener">Book a 15-minute call</a></div>
+   <div class="acts"><a class="btn solid" href="#v" id="hearny">&#9654;&ensp;Hear Guy sing</a><a class="btn" href="/#contact">Check your date</a><a class="btn" id="bookcall" href="https://calendly.com/guygoresh20/15-minute-call-with-guy-goresh" target="_blank" rel="noopener">Book a 15-minute call</a></div>
    <div class="proof"><a href="https://maps.google.com/maps?cid=845074404662327005" rel="noopener">5.0 on Google reviews</a><span>Israeli chuppah singer</span><span>Hebrew &amp; English</span></div>
   </div>
  </section>
@@ -151,14 +151,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <script>
 /* Hear Guy sing = Erev Shel Shoshanim video (Guy 2026-12-15 23:07Z). Capture-phase handler so it wins over the reel player below. */
 (function(){var v=document.getElementById('v');if(!v)return;
- function yt(){var b=v.querySelector('button')||v.querySelector('video');if(!b)return;if(b.pause)b.pause();v.classList.remove('reel');var f=document.createElement('iframe');
+ function yt(){var b=v.querySelector('button');if(!b)return;var f=document.createElement('iframe');
   f.src='https://www.youtube-nocookie.com/embed/S6gzuzD-c1c?autoplay=1&rel=0&modestbranding=1&playsinline=1';f.title='Guy Goresh singing Erev Shel Shoshanim live under the chuppah';
   f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';
   b.replaceWith(f);if(window.gtag)gtag('event','video_play',{video_title:'Erev Shel Shoshanim',location:location.pathname});}
  document.addEventListener('click',function(e){var sl=e.target.closest&&e.target.closest('#sl');if(sl){var fi=v.querySelector('iframe');if(fi){var ph=document.createElement('button');ph.type='button';ph.hidden=true;fi.replaceWith(ph);}return;}
   var t=e.target.closest&&e.target.closest('#v button,#hearny,.hearny,#hear');if(!t)return;
   if(t.matches('#hearny,.hearny,#hear')){e.preventDefault();v.scrollIntoView({behavior:'smooth',block:'center'});}
-  if(!v.querySelector('button')&&!(t.matches('#hearny,.hearny,#hear')&&v.querySelector('video')))return;e.stopPropagation();yt();},true);
+  if(!v.querySelector('button'))return;e.stopPropagation();yt();},true);
 })();
 </script>
  </div>
@@ -212,7 +212,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap narrow">
    <h2>Marrying in New York?</h2>
    <p>Share your date and venue, and Guy will call you to talk through the music.</p>
-   <div class="acts"><a class="btn solid hearny" href="#v">&#9654;&ensp;Hear Guy sing</a><a class="btn" href="/#contact">Check your date</a><a class="btn tel" href="tel:+18184833081">Call 818 483 3081</a><a class="btn" href="https://calendly.com/guygoresh20/15-minute-call-with-guy-goresh" target="_blank" rel="noopener">Book a 15-minute call</a></div>
+   <div class="acts"><a class="btn solid" href="#v" id="hearny">&#9654;&ensp;Hear Guy sing</a><a class="btn" href="/#contact">Check your date</a><a class="btn" href="https://calendly.com/guygoresh20/15-minute-call-with-guy-goresh" target="_blank" rel="noopener">Book a 15-minute call</a></div>
   </div>
  </section>
 </main>
@@ -220,7 +220,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <footer><div class="wrap"><span><img class="flogo" src="/img/brand/wordmark-tagline-ink.svg" alt="Guy Goresh, Wedding Singer" loading="lazy">© 2026 Guy Goresh · Los Angeles</span><span class="fl"><a href="/chuppah-songs/">Chuppah songs</a><a href="/weddings-across-the-us/">Weddings across the US</a><a href="/new-york/">New York</a><a href="/privacy/">Privacy</a><a href="https://wa.me/18184833081" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/guy.goresh/" rel="noopener">Instagram</a><a href="https://www.youtube.com/@tlvband-guygoresh3478" rel="noopener">YouTube</a><a href="https://www.facebook.com/704066616284181" rel="noopener">Facebook</a><a href="https://search.google.com/local/writereview?placeid=ChIJ4YXjM9mbwoAR3TaskrFOugs" rel="noopener">Google review</a></span></div></footer>
 
 <script>
-document.querySelector('.hearny').addEventListener('click',function(e){
+document.getElementById('hearny').addEventListener('click',function(e){
  var b=document.querySelector('#v button');if(!b)return;e.preventDefault();
  document.getElementById('v').scrollIntoView({behavior:'smooth',block:'center'});b.click();
 });
@@ -232,6 +232,5 @@ document.getElementById('sl').addEventListener('click',function(e){e.preventDefa
 document.querySelector('#v button').addEventListener('click',function(){reel('boee-beshalom','Boee Beshalom');});
 </script>
 <script>document.getElementById('bookcall').addEventListener('click',function(){if(window.gtag)gtag('event','book_call_click');});</script>
-<script>document.querySelectorAll('a.tel').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','phone_click',{location:'new_york'});});});</script>
 </body>
 </html>
