@@ -72,7 +72,7 @@ function buildEmail(p, now) {
   var heard = esc_(heardRaw);
   // Ad click (hidden fields from the landing URL). Empty for organic visits.
   var adRaw = [clean_(p.utm_source), clean_(p.utm_medium), clean_(p.utm_campaign)].filter(String).join(' / ') +
-    (p.gclid ? ' · Google click' : '') + (p.msclkid ? ' · Microsoft click' : '') + (p.fbclid ? ' · Meta click' : '');
+    (p.gclid ? ' · Google click ' + clean_(p.gclid) : '') + (p.msclkid ? ' · Microsoft click' : '') + (p.fbclid ? ' · Meta click' : '');
   adRaw = adRaw.replace(/^ · /, '');
   var ad = esc_(adRaw);
   var rp = laParts_(now);
