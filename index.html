@@ -623,7 +623,7 @@ if(rich&&!still&&finePointer){
  const T0=Date.now();
  /* ad-click tracking: keep first landing params for the session so paid and organic leads can be told apart */
  (()=>{const K=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','gbraid','wbraid','msclkid','fbclid'];let st={};try{st=JSON.parse(localStorage.getItem('gg_trk')||sessionStorage.getItem('gg_trk')||'{}');if(st.t&&Date.now()-st.t>7776e6)st={}}catch(e){}
-  const q=new URLSearchParams(location.search);if(K.some(k=>q.get(k))&&!K.some(k=>st[k])){K.forEach(k=>{const v=q.get(k);if(v)st[k]=v.slice(0,200)});st.landing_page=location.pathname.slice(0,200);st.t=Date.now();try{localStorage.setItem('gg_trk',JSON.stringify(st))}catch(e){}}
+  const q=new URLSearchParams(location.search);if(K.some(k=>q.get(k))){st={};K.forEach(k=>{const v=q.get(k);if(v)st[k]=v.slice(0,200)});st.landing_page=location.pathname.slice(0,200);st.t=Date.now();try{localStorage.setItem('gg_trk',JSON.stringify(st))}catch(e){}}
   const fm=document.getElementById('f');if(fm)Object.keys(st).forEach(k=>{const i=fm.querySelector('input[type=hidden][name="'+k+'"]');if(i)i.value=st[k]});})();
  const f=document.getElementById('f'), btn=f.querySelector('button'), sent=document.getElementById('sent');
  const ok=j=>{if(String(j.success)!=='true')throw 0;return j;};
