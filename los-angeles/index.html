@@ -78,6 +78,7 @@ header nav .tel{font-weight:400}
 .cap{font-family:"Cormorant Garamond",serif;font-size:clamp(20px,2vw,25px);line-height:1.2}
 .cap small{display:block;font:400 11.5px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.85;margin-top:6px}
 .video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.video.dance{background:#2a2622}.video.dance .ring{width:50px;height:50px}
 .vnote{font-size:13px;color:var(--soft);margin-top:12px}
 
 .reels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,28px);margin-top:clamp(28px,4vw,48px);max-width:820px}
@@ -263,6 +264,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
      <div class="card"><h3>Chuppah + 30-minute Israeli dance set</h3><div class="tag">The ceremony, then the dance floor</div>
       <ul><li>Everything in the chuppah performance</li><li>A thirty-minute live set after the ceremony</li><li>Israeli and Jewish dance-floor favorites for every generation</li></ul></div>
     </div>
+    <div class="video dance" id="dance" style="margin-top:26px"><button type="button" aria-label="Play the Israeli dance set, live at a wedding (plays with sound)"><img src="https://i.ytimg.com/vi/rGSkrXqFes8/hqdefault.jpg" alt="Guy Goresh performing an Israeli dance set at a wedding" loading="lazy" width="480" height="360" onerror="this.remove()"><span class="shade"></span><span class="play"><span class="ring"><svg width="14" height="16" viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1l16 9-16 9z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span><span class="cap">Watch the dance set<small>Live at a wedding</small></span></span></button></div>
     <p class="fine">Guy talks through the details and the fee with you personally on your call.</p>
    </div>
   </div>
@@ -355,6 +357,9 @@ const erev=()=>{const b=v.querySelector('button');if(!b)return;
  const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/S6gzuzD-c1c?autoplay=1&rel=0&modestbranding=1&playsinline=1';f.title='Guy Goresh singing Erev Shel Shoshanim live under the chuppah';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceWith(f);
  ev('video_play',{video_title:'Erev Shel Shoshanim'});};
 v.querySelector('button').addEventListener('click',erev);
+const dn=document.getElementById('dance');dn.querySelector('button').addEventListener('click',()=>{const b=dn.querySelector('button');
+ const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/rGSkrXqFes8?autoplay=1&rel=0&modestbranding=1&playsinline=1';f.title='Guy Goresh, Israeli dance set live at a wedding';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceWith(f);
+ ev('video_play',{video_title:'Israeli dance set'});});
 document.querySelectorAll('[data-hear]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();v.scrollIntoView({behavior:'smooth',block:'center'});erev();}));
 /* reels: self-hosted, play in place */
 document.querySelectorAll('.reel').forEach(r=>r.querySelector('button').addEventListener('click',()=>{const m=document.createElement('video');m.src='/media/reels/'+r.dataset.reel+'.mp4';m.poster='/media/reels/'+r.dataset.reel+'.jpg';m.controls=true;m.playsInline=true;r.querySelector('button').replaceWith(m);const p=m.play();if(p&&p.catch)p.catch(()=>{});document.querySelectorAll('.reel video').forEach(o=>{if(o!==m)o.pause();});ev('video_play',{video_title:r.dataset.title});}));
