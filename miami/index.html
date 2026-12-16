@@ -151,14 +151,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <script>
 /* Hear Guy sing = Erev Shel Shoshanim video (Guy 2026-12-15 23:07Z). Capture-phase handler so it wins over the reel player below. */
 (function(){var v=document.getElementById('v');if(!v)return;
- function yt(){var b=v.querySelector('button');if(!b)return;var f=document.createElement('iframe');
+ function yt(){var b=v.querySelector('button')||v.querySelector('video');if(!b)return;if(b.pause)b.pause();v.classList.remove('reel');var f=document.createElement('iframe');
   f.src='https://www.youtube-nocookie.com/embed/S6gzuzD-c1c?autoplay=1&rel=0&modestbranding=1&playsinline=1';f.title='Guy Goresh singing Erev Shel Shoshanim live under the chuppah';
   f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';
   b.replaceWith(f);if(window.gtag)gtag('event','video_play',{video_title:'Erev Shel Shoshanim',location:location.pathname});}
  document.addEventListener('click',function(e){var sl=e.target.closest&&e.target.closest('#sl');if(sl){var fi=v.querySelector('iframe');if(fi){var ph=document.createElement('button');ph.type='button';ph.hidden=true;fi.replaceWith(ph);}return;}
   var t=e.target.closest&&e.target.closest('#v button,#hearny,.hearny,#hear');if(!t)return;
   if(t.matches('#hearny,.hearny,#hear')){e.preventDefault();v.scrollIntoView({behavior:'smooth',block:'center'});}
-  if(!v.querySelector('button'))return;e.stopPropagation();yt();},true);
+  if(!v.querySelector('button')&&!(t.matches('#hearny,.hearny,#hear')&&v.querySelector('video')))return;e.stopPropagation();yt();},true);
 })();
 </script>
  </div>
