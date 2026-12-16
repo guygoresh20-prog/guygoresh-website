@@ -451,7 +451,7 @@ html.rm .film .frame{clip-path:none}html.rm .film .cap{opacity:1;transform:none}
      <label class="w up rv"><span>How did you hear about Guy? <i class="opt">(optional)</i></span><select name="heard_from" id="hf"><option value="">Select</option><option>Google search</option><option>Google Maps / Business profile</option><option>Instagram</option><option>YouTube</option><option>Facebook</option><option>Friend or family</option><option>Attended a wedding with Guy</option><option>Wedding planner</option><option>Venue</option><option>Wedding website (The Knot, Zola, etc.)</option><option>Other</option></select></label>
      <label class="w" id="hfo" hidden><span>Where did you hear about Guy? <i class="opt">(optional)</i></span><input name="heard_other" maxlength="120"></label>
      <label class="w up rv">Anything we should know<textarea name="notes"></textarea></label>
-     <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="gclid"><input type="hidden" name="msclkid"><input type="hidden" name="fbclid"><input type="hidden" name="landing_page">
+     <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_term"><input type="hidden" name="utm_content"><input type="hidden" name="gclid"><input type="hidden" name="gbraid"><input type="hidden" name="wbraid"><input type="hidden" name="msclkid"><input type="hidden" name="fbclid"><input type="hidden" name="landing_page">
      <div style="display:none" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="new-password" aria-label="Leave empty"></div>
      <button class="btn up rv" type="submit">Request a call</button>
      <p id="sent" class="w" role="status">Thank you. Guy will call you to talk through your day.</p>
@@ -622,7 +622,7 @@ if(rich&&!still&&finePointer){
  const BACKUP='https://formsubmit.co/ajax/guygoresh20@gmail.com';
  const T0=Date.now();
  /* ad-click tracking: keep first landing params for the session so paid and organic leads can be told apart */
- (()=>{const K=['utm_source','utm_medium','utm_campaign','gclid','msclkid','fbclid'];let st={};try{st=JSON.parse(localStorage.getItem('gg_trk')||sessionStorage.getItem('gg_trk')||'{}');if(st.t&&Date.now()-st.t>7776e6)st={}}catch(e){}
+ (()=>{const K=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','gbraid','wbraid','msclkid','fbclid'];let st={};try{st=JSON.parse(localStorage.getItem('gg_trk')||sessionStorage.getItem('gg_trk')||'{}');if(st.t&&Date.now()-st.t>7776e6)st={}}catch(e){}
   const q=new URLSearchParams(location.search);if(K.some(k=>q.get(k))&&!K.some(k=>st[k])){K.forEach(k=>{const v=q.get(k);if(v)st[k]=v.slice(0,200)});st.landing_page=location.pathname.slice(0,200);st.t=Date.now();try{localStorage.setItem('gg_trk',JSON.stringify(st))}catch(e){}}
   const fm=document.getElementById('f');if(fm)Object.keys(st).forEach(k=>{const i=fm.querySelector('input[type=hidden][name="'+k+'"]');if(i)i.value=st[k]});})();
  const f=document.getElementById('f'), btn=f.querySelector('button'), sent=document.getElementById('sent');
