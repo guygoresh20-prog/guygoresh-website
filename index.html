@@ -638,7 +638,6 @@ if(rich&&!still&&finePointer){
     return fetch(BACKUP,{method:'POST',body:b,headers:{Accept:'application/json'}}).then(r=>r.json()).then(ok);};
   fetch(PRIMARY,{method:'POST',body:new URLSearchParams(d)}).then(r=>r.json()).then(ok).catch(backup)
    .then(()=>{sent.textContent='Thank you. Guy will call you to talk through your day.'; sent.style.display='block'; btn.textContent='Sent';
-     if(window.gtag){const em=String(d.get('email')||'').trim().toLowerCase(),pd=String(d.get('phone')||'').replace(/\D/g,''),ph=pd.length===10?'+1'+pd:(pd.length===11&&pd[0]==='1'?'+'+pd:'');const ud={};if(em)ud.email=em;if(ph)ud.phone_number=ph;gtag('set','user_data',ud);}
      if(window.gtag)gtag('event','generate_lead',{service:d.get('service'),heard_from:d.get('heard_from')||'not answered'});})
    .catch(()=>{btn.disabled=false;btn.textContent='Request a call';
      sent.innerHTML='Your message could not be sent. Please call or text <a href="tel:+18184833081">818 483 3081</a>, or email <a href="mailto:guygoresh20@gmail.com">guygoresh20@gmail.com</a>.';sent.style.display='block';});
