@@ -80,7 +80,7 @@ nav a:hover{opacity:1}nav a:hover:after{transform:scaleX(1);transform-origin:lef
 .hear .ring svg{margin-left:3px}
 .hear:hover .ring,.hear:focus-visible .ring{background:var(--ivory);color:var(--ink)}
 .hear:focus-visible{outline:1px solid var(--ivory);outline-offset:6px}
-dialog.lb{border:0;padding:0;background:transparent;width:min(420px,92vw,calc(78vh * 9 / 16));max-width:none;overflow:visible}
+dialog.lb{border:0;padding:0;background:transparent;width:min(420px,92vw,calc((100vh - 180px) * 9 / 16));max-width:none;overflow:visible}
 dialog.lb::backdrop{background:rgba(10,9,8,.9)}
 dialog.lb .fr{position:relative;aspect-ratio:9/16;background:#000}
 dialog.lb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
@@ -451,7 +451,7 @@ html.rm .film .frame{clip-path:none}html.rm .film .cap{opacity:1;transform:none}
      <label class="w up rv"><span>How did you hear about Guy? <i class="opt">(optional)</i></span><select name="heard_from" id="hf"><option value="">Select</option><option>Google search</option><option>Google Maps / Business profile</option><option>Instagram</option><option>YouTube</option><option>Facebook</option><option>Friend or family</option><option>Attended a wedding with Guy</option><option>Wedding planner</option><option>Venue</option><option>Wedding website (The Knot, Zola, etc.)</option><option>Other</option></select></label>
      <label class="w" id="hfo" hidden><span>Where did you hear about Guy? <i class="opt">(optional)</i></span><input name="heard_other" maxlength="120"></label>
      <label class="w up rv">Anything we should know<textarea name="notes"></textarea></label>
-     <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="gclid"><input type="hidden" name="msclkid"><input type="hidden" name="fbclid"><input type="hidden" name="landing_page">
+     <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_term"><input type="hidden" name="utm_content"><input type="hidden" name="gclid"><input type="hidden" name="gbraid"><input type="hidden" name="wbraid"><input type="hidden" name="msclkid"><input type="hidden" name="fbclid"><input type="hidden" name="landing_page">
      <div style="display:none" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="new-password" aria-label="Leave empty"></div>
      <button class="btn up rv" type="submit">Request a call</button>
      <p id="sent" class="w" role="status">Thank you. Guy will call you to talk through your day.</p>
@@ -622,8 +622,8 @@ if(rich&&!still&&finePointer){
  const BACKUP='https://formsubmit.co/ajax/guygoresh20@gmail.com';
  const T0=Date.now();
  /* ad-click tracking: keep first landing params for the session so paid and organic leads can be told apart */
- (()=>{const K=['utm_source','utm_medium','utm_campaign','gclid','msclkid','fbclid'];let st={};try{st=JSON.parse(sessionStorage.getItem('gg_trk')||'{}')}catch(e){}
-  const q=new URLSearchParams(location.search);if(K.some(k=>q.get(k))&&!K.some(k=>st[k])){K.forEach(k=>{const v=q.get(k);if(v)st[k]=v.slice(0,200)});st.landing_page=location.pathname.slice(0,200);try{sessionStorage.setItem('gg_trk',JSON.stringify(st))}catch(e){}}
+ (()=>{const K=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','gbraid','wbraid','msclkid','fbclid'];let st={};try{st=JSON.parse(localStorage.getItem('gg_trk')||sessionStorage.getItem('gg_trk')||'{}');if(st.t&&Date.now()-st.t>7776e6)st={}}catch(e){}
+  const q=new URLSearchParams(location.search);if(K.some(k=>q.get(k))&&!K.some(k=>st[k])){K.forEach(k=>{const v=q.get(k);if(v)st[k]=v.slice(0,200)});st.landing_page=location.pathname.slice(0,200);st.t=Date.now();try{localStorage.setItem('gg_trk',JSON.stringify(st))}catch(e){}}
   const fm=document.getElementById('f');if(fm)Object.keys(st).forEach(k=>{const i=fm.querySelector('input[type=hidden][name="'+k+'"]');if(i)i.value=st[k]});})();
  const f=document.getElementById('f'), btn=f.querySelector('button'), sent=document.getElementById('sent');
  const ok=j=>{if(String(j.success)!=='true')throw 0;return j;};
@@ -638,7 +638,6 @@ if(rich&&!still&&finePointer){
     return fetch(BACKUP,{method:'POST',body:b,headers:{Accept:'application/json'}}).then(r=>r.json()).then(ok);};
   fetch(PRIMARY,{method:'POST',body:new URLSearchParams(d)}).then(r=>r.json()).then(ok).catch(backup)
    .then(()=>{sent.textContent='Thank you. Guy will call you to talk through your day.'; sent.style.display='block'; btn.textContent='Sent';
-     if(window.gtag){const em=String(d.get('email')||'').trim().toLowerCase(),pd=String(d.get('phone')||'').replace(/\D/g,''),ph=pd.length===10?'+1'+pd:(pd.length===11&&pd[0]==='1'?'+'+pd:'');const ud={};if(em)ud.email=em;if(ph)ud.phone_number=ph;gtag('set','user_data',ud);}
      if(window.gtag)gtag('event','generate_lead',{service:d.get('service'),heard_from:d.get('heard_from')||'not answered'});})
    .catch(()=>{btn.disabled=false;btn.textContent='Request a call';
      sent.innerHTML='Your message could not be sent. Please call or text <a href="tel:+18184833081">818 483 3081</a>, or email <a href="mailto:guygoresh20@gmail.com">guygoresh20@gmail.com</a>.';sent.style.display='block';});

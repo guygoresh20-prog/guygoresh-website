@@ -72,7 +72,7 @@ function buildEmail(p, now) {
   var heard = esc_(heardRaw);
   // Ad click (hidden fields from the landing URL). Empty for organic visits.
   var adRaw = [clean_(p.utm_source), clean_(p.utm_medium), clean_(p.utm_campaign)].filter(String).join(' / ') +
-    (p.gclid ? ' · Google click' : '') + (p.msclkid ? ' · Microsoft click' : '') + (p.fbclid ? ' · Meta click' : '');
+    (clean_(p.utm_term) ? ' · keyword "' + clean_(p.utm_term) + '"' : '') + (p.gclid ? ' · Google click ' + clean_(p.gclid) : '') + (p.gbraid ? ' · Google click (gbraid) ' + clean_(p.gbraid) : '') + (p.wbraid ? ' · Google click (wbraid) ' + clean_(p.wbraid) : '') + (p.msclkid ? ' · Microsoft click' : '') + (p.fbclid ? ' · Meta click' : '');
   adRaw = adRaw.replace(/^ · /, '');
   var ad = esc_(adRaw);
   var rp = laParts_(now);
@@ -148,7 +148,7 @@ function buildEmail(p, now) {
 
   var text = 'New wedding inquiry\n\n' + clean_(p.name) + '\n' + (dateLine || 'Date not set') + (clean_(p.city) ? ' · ' + clean_(p.city) : '') +
     '\n\nService: ' + clean_(p.service) + '\nVenue: ' + clean_(p.venue) + '\nPhone: ' + phone + '\nEmail: ' + email +
-    '\nBest time to call: ' + clean_(p.call_time) + '\nHeard about Guy: ' + (heardRaw || 'Not answered') + (adRaw ? '\nAd click: ' + adRaw + (clean_(p.landing_page) ? ' (landed on ' + clean_(p.landing_page) + ')' : '') : '') + '\n\nNote: ' + clean_(p.notes) + '\n\nReceived ' + received + ' (Los Angeles) via guygoresh.com';
+    '\nBest time to call: ' + clean_(p.call_time) + '\nHeard about Guy: ' + (heardRaw || 'Not answered') + (adRaw ? '\nAd click: ' + adRaw + ((clean_(p.landing_page) || clean_(p.page)) ? ' (landed on ' + (clean_(p.landing_page) || clean_(p.page)) + ')' : '') : '') + '\n\nNote: ' + clean_(p.notes) + '\n\nReceived ' + received + ' (Los Angeles) via guygoresh.com';
 
   var data = {
     logo: LOGO, name: clean_(p.name) || 'New inquiry',
