@@ -381,7 +381,6 @@ f.addEventListener('submit',e=>{
  const d=new FormData(f);if(d.get('_honey')){sent.style.display='block';return;}
  d.append('_t',String(T0));btn.disabled=true;btn.textContent='Sending…';
  const done=()=>{sent.style.display='block';btn.textContent='Sent';
-  if(window.gtag){const em=String(d.get('email')||'').trim().toLowerCase(),pd=String(d.get('phone')||'').replace(/\D/g,''),ph=pd.length===10?'+1'+pd:(pd.length===11&&pd[0]==='1'?'+'+pd:'');const ud={};if(em)ud.email=em;if(ph)ud.phone_number=ph;gtag('set','user_data',ud);}
   ev('generate_lead',{service:d.get('service'),heard_from:d.get('heard_from')||'not answered',page:PAGE});};
  if(PREVIEW){setTimeout(()=>{sent.textContent='Preview only: nothing was sent. On the live page this goes straight to Guy.';done();},500);return;}
  const backup=()=>{const b=new FormData(f);b.append('_subject','New wedding inquiry: '+b.get('wedding_date')+', '+b.get('city'));b.append('_template','table');b.append('_captcha','false');
