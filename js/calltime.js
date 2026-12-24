@@ -22,7 +22,7 @@
   if(la(t).hour!==h)t=new Date(t-36e5);
   if(t.getHours()===h&&t.getDate()===+p[2])return '';
   return ' That is '+t.toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'})+' where you are.';}
- function sync(){var a=day.value?day.options[day.selectedIndex].text:'',b=hour.value?h12(+hour.value)+' PT':'';
+ function sync(){var a=day.value?day.options[day.selectedIndex].text:'',b=hour.value?h12(+hour.value)+' PT':'';b=b.replace(/ /g,'\u00a0'); /* keep "2:00 PM PT" on one line in the lead card */
   out.value=a||b?(a||'Any weekday')+', '+(b||'any time'):'';note.textContent=base+local();}
  day.addEventListener('change',function(){hours();sync();});hour.addEventListener('change',sync);
  hours();sync();
