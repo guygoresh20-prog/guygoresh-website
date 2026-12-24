@@ -241,7 +241,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap narrow">
    <h2>Planning your ceremony?</h2>
    <p>Share your date and venue, and Guy will call you to talk through the music for each moment.</p>
-   <div class="acts"><a class="btn" href="/#contact">Inquire about your date</a><a class="btn" id="bookcall" href="https://calendly.com/guygoresh20/15-minute-call-with-guy-goresh" target="_blank" rel="noopener">Book a 15-minute call</a></div>
+   <div class="acts"><a class="btn" href="/#contact">Inquire about your date</a></div>
   </div>
  </section>
 </main>
@@ -257,7 +257,6 @@ function reel(f,t){var v=document.getElementById('v'),old=v.querySelector('video
  if(window.gtag)gtag('event','video_play',{video_title:t,location:'ceremony_music'});}
 document.getElementById('sl').addEventListener('click',function(e){e.preventDefault();reel('shir-lamaalot','Shir LaMaalot');document.getElementById('v').scrollIntoView({behavior:'smooth',block:'center'});});
 document.querySelector('#v button').addEventListener('click',function(){reel('boee-beshalom','Bo’i Beshalom');});
-document.getElementById('bookcall').addEventListener('click',function(){if(window.gtag)gtag('event','book_call_click');});
 </script>
 </body>
 </html>

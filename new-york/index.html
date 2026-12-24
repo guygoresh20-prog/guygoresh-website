@@ -153,11 +153,14 @@ header nav .tel{font-weight:400}
 .form .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,88px)}
 .side .contact{margin-top:26px;font-size:15px;line-height:2}
 .side .contact a{border-bottom:1px solid var(--line)}
-.side .bk{margin-top:26px}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
 form label{display:grid;gap:7px;font-size:13px;letter-spacing:.04em;color:var(--soft)}
 form label.w{grid-column:1/-1}
 form label[hidden]{display:none}
+.call{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;border:0;margin:0;padding:0;min-width:0}
+.call legend{padding:0;margin-bottom:10px;font-size:13px;letter-spacing:.04em;color:var(--soft)}
+.cnote{grid-column:1/-1;margin:0;font-size:12.5px;color:var(--soft)}
+@media (max-width:350px){.call{grid-template-columns:minmax(0,1fr)}}
 .opt{font-style:normal;opacity:.75}
 input,select,textarea{font:300 16px/1.4 Inter,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:0;padding:13px 14px;width:100%;min-height:50px;-webkit-appearance:none;appearance:none}
 select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236b655c' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:38px}
@@ -316,7 +319,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
     <h2 id="dh" style="margin-top:12px">Check your wedding date</h2>
     <p class="intro">Share your date and venue. Guy will call you personally to check availability and talk through your ceremony.</p>
     <div class="contact"><a href="tel:+18184833081" data-ev="phone_click" data-pos="form">Call 818 483 3081</a><br><a href="https://wa.me/18184833081" rel="noopener" data-ev="whatsapp_click">WhatsApp</a></div>
-    <div class="bk"><a class="btn" href="https://calendly.com/guygoresh20/15-minute-call-with-guy-goresh" target="_blank" rel="noopener" data-ev="book_call_click">Book a 15-minute call</a></div>
    </div>
    <form id="f" novalidate>
     <label>Names<input name="name" required autocomplete="name"></label>
@@ -328,7 +330,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
     <label class="w">Service you&rsquo;re interested in<select name="service" required><option value="">Select</option><option>Chuppah ceremony</option><option>Chuppah + 30-minute performance</option><option>Not sure yet</option></select></label>
     <label class="w"><span>How did you find Guy? <i class="opt">(optional)</i></span><select name="heard_from" id="hf"><option value="">Select</option><option>Google search</option><option>Google Maps / Business profile</option><option>Instagram</option><option>YouTube</option><option>Facebook</option><option>Friend or family</option><option>Attended a wedding with Guy</option><option>Wedding planner</option><option>Venue</option><option>Wedding website (The Knot, Zola, etc.)</option><option>Other</option></select></label>
     <label class="w" id="hfo" hidden><span>Where did you find Guy? <i class="opt">(optional)</i></span><input name="heard_other" maxlength="120"></label>
-    <label class="w"><span>Best time for Guy to call <i class="opt">(optional)</i></span><select name="call_time"><option value="">Select</option><option>Weekday morning</option><option>Weekday afternoon</option><option>Weekday evening</option><option>Weekend</option></select></label>
+    <fieldset class="w call" data-call>
+     <legend>When should Guy call you? <i class="opt">(optional)</i></legend>
+     <label>Day<select data-call-day><option value="">Select</option></select></label>
+     <label>Time<select data-call-hour><option value="">Select</option></select></label>
+     <p class="cnote" data-call-note aria-live="polite">Times are Pacific (Los Angeles).</p>
+     <input type="hidden" name="call_time">
+    </fieldset>
     <label class="w"><span>Anything we should know <i class="opt">(optional)</i></span><textarea name="notes"></textarea></label>
     <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_term"><input type="hidden" name="utm_content"><input type="hidden" name="gclid"><input type="hidden" name="gbraid"><input type="hidden" name="wbraid"><input type="hidden" name="msclkid"><input type="hidden" name="fbclid"><input type="hidden" name="landing_page"><input type="hidden" name="page" value="/new-york/">
     <div style="display:none" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="new-password" aria-label="Leave empty"></div>
@@ -348,7 +356,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
 {
 const PREVIEW=false, CITY=document.body.dataset.city, PAGE=location.pathname;
 const ev=(n,p)=>{p=Object.assign({page_city:CITY},p||{});if(window.gtag)gtag('event',n,p);if(PREVIEW)console.log('[event]',n,JSON.stringify(p));};
-/* tracked clicks: phone, CTA, WhatsApp, booking, reviews, map */
+/* tracked clicks: phone, CTA, WhatsApp, reviews, map */
 document.addEventListener('click',e=>{const a=e.target.closest('[data-ev]');if(!a)return;ev(a.dataset.ev,{cta:a.dataset.cta||'',position:a.dataset.pos||''});});
 /* Hear Guy sing = Erev Shel Shoshanim (site rule, Guy 2026-12-15) */
 const v=document.getElementById('v');
@@ -385,7 +393,7 @@ f.addEventListener('submit',e=>{
  e.preventDefault();if(!f.reportValidity())return;
  const d=new FormData(f);if(d.get('_honey')){sent.style.display='block';return;}
  d.append('_t',String(T0));btn.disabled=true;btn.textContent='Sending…';
- const done=()=>{sent.style.display='block';btn.textContent='Sent';
+ const done=()=>{if(!PREVIEW&&d.get('call_time'))sent.textContent='Thank you. Your request for a call ('+d.get('call_time')+') is with Guy.';sent.style.display='block';btn.textContent='Sent';
   ev('generate_lead',{service:d.get('service'),heard_from:d.get('heard_from')||'not answered',page:PAGE});};
  if(PREVIEW){setTimeout(()=>{sent.textContent='Preview only: nothing was sent. On the live page this goes straight to Guy.';done();},500);return;}
  const backup=()=>{const b=new FormData(f);b.append('_subject','New wedding inquiry: '+b.get('wedding_date')+', '+b.get('city'));b.append('_template','table');b.append('_captcha','false');
@@ -396,5 +404,6 @@ f.addEventListener('submit',e=>{
 });
 }
 </script>
+<script src="/js/calltime.js"></script>
 </body>
 </html>
