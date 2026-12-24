@@ -190,7 +190,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .fl{display:flex;flex-wrap:wrap;gap:22px}.fl a{transition:color .3s}.fl a:hover{color:var(--ink)}
 .social{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px;font-size:14px}.social a{padding-bottom:2px}
 .review{margin-top:22px;font-size:14px}
-.book{margin-top:30px}.book p{font-size:14px;margin:0 0 14px;opacity:.75}
+.call{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;border:0;margin:0;padding:0;min-width:0}.call legend{padding:0;margin-bottom:14px;font-size:13.5px;letter-spacing:.03em;color:var(--soft)}.cnote{grid-column:1/-1;margin:0;font-size:13px;color:var(--soft)}
 .social a,.fl a,.contact a,nav a{display:inline-block;padding:10px 0}
 .wa{position:fixed;right:20px;bottom:20px;z-index:9;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--ivory);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:transform .5s var(--ease),background .3s,opacity .8s var(--ease)}
 html .wa:hover{background:#2a2724;transform:translateY(-3px)}
@@ -436,7 +436,6 @@ html.rm .film .frame{clip-path:none}html.rm .film .cap{opacity:1;transform:none}
      <a href="tel:+18184833081">818 483 3081</a><br>
      <a href="mailto:guygoresh20@gmail.com">guygoresh20@gmail.com</a><br>
     </div>
-    <div class="book up rv"><p>Prefer to choose a time?</p><a class="btn" id="bookcall" href="https://calendly.com/guygoresh20/15-minute-call-with-guy-goresh" target="_blank" rel="noopener">Book a 15-minute call</a></div>
     <div class="social up rv">
      <a href="https://wa.me/18184833081" rel="noopener">WhatsApp</a>
      <a href="https://www.instagram.com/guy.goresh/" rel="noopener">Instagram</a>
@@ -454,7 +453,13 @@ html.rm .film .frame{clip-path:none}html.rm .film .cap{opacity:1;transform:none}
      <label class="up rv">City<input name="city" required autocomplete="address-level2"></label>
      <label class="w up rv">Venue<input name="venue"></label>
      <label class="w up rv">Service<select name="service" required><option value="">Select</option><option>Chuppah ceremony</option><option>Chuppah + 30-minute performance</option></select></label>
-     <label class="w up rv">Best time for a call with Guy<select name="call_time"><option value="">Select</option><option>Weekday morning</option><option>Weekday afternoon</option><option>Weekday evening</option><option>Weekend</option></select></label>
+     <fieldset class="w call up rv" data-call>
+      <legend>When should Guy call you? <i class="opt">(optional)</i></legend>
+      <label>Day<select data-call-day><option value="">Select</option></select></label>
+      <label>Time<select data-call-hour><option value="">Select</option></select></label>
+      <p class="cnote" data-call-note aria-live="polite">Times are Pacific (Los Angeles).</p>
+      <input type="hidden" name="call_time">
+     </fieldset>
      <label class="w up rv"><span>How did you hear about Guy? <i class="opt">(optional)</i></span><select name="heard_from" id="hf"><option value="">Select</option><option>Google search</option><option>Google Maps / Business profile</option><option>Instagram</option><option>YouTube</option><option>Facebook</option><option>Friend or family</option><option>Attended a wedding with Guy</option><option>Wedding planner</option><option>Venue</option><option>Wedding website (The Knot, Zola, etc.)</option><option>Other</option></select></label>
      <label class="w" id="hfo" hidden><span>Where did you hear about Guy? <i class="opt">(optional)</i></span><input name="heard_other" maxlength="120"></label>
      <label class="w up rv">Anything we should know<textarea name="notes"></textarea></label>
@@ -644,14 +649,14 @@ if(rich&&!still&&finePointer){
   const backup=()=>{const b=new FormData(f);b.append('_subject','New wedding inquiry: '+b.get('wedding_date')+', '+b.get('city'));b.append('_template','table');b.append('_captcha','false');
     return fetch(BACKUP,{method:'POST',body:b,headers:{Accept:'application/json'}}).then(r=>r.json()).then(ok);};
   fetch(PRIMARY,{method:'POST',body:new URLSearchParams(d)}).then(r=>r.json()).then(ok).catch(backup)
-   .then(()=>{sent.textContent='Thank you. Guy will call you to talk through your day.'; sent.style.display='block'; btn.textContent='Sent';
+   .then(()=>{sent.textContent='Thank you. '+(d.get('call_time')?'Your request for a call ('+d.get('call_time')+') is with Guy.':'Guy will call you to talk through your day.'); sent.style.display='block'; btn.textContent='Sent';
      if(window.gtag)gtag('event','generate_lead',{service:d.get('service'),heard_from:d.get('heard_from')||'not answered'});})
    .catch(()=>{btn.disabled=false;btn.textContent='Request a call';
      sent.innerHTML='Your message could not be sent. Please call or text <a href="tel:+18184833081">818 483 3081</a>, or email <a href="mailto:guygoresh20@gmail.com">guygoresh20@gmail.com</a>.';sent.style.display='block';});
  });
 }
 </script>
-<script>document.getElementById("bookcall").addEventListener("click",function(){if(window.gtag)gtag("event","book_call_click");});</script>
+<script src="/js/calltime.js"></script>
 <script>
 /* Hear Guy sing: Erev Shel Shoshanim video with sound after the visitor taps (Guy 2026-12-15: back to this version) */
 (function(){var b=document.getElementById('hear');if(!b)return;
