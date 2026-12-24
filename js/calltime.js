@@ -24,6 +24,11 @@
   return ' That is '+t.toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'})+' where you are.';}
  function sync(){var a=day.value?day.options[day.selectedIndex].text:'',b=hour.value?h12(+hour.value)+' PT':'';b=b.replace(/ /g,'\u00a0'); /* keep "2:00 PM PT" on one line in the lead card */
   out.value=a||b?(a||'Any weekday')+', '+(b||'any time'):'';note.textContent=base+local();}
- day.addEventListener('change',function(){hours();sync();});hour.addEventListener('change',sync);
+ function passed(){if(!day.value)return false;var n=la(new Date()),t=iso(new Date(Date.UTC(n.year,n.month-1,n.day)));
+  return day.value<t||(day.value===t&&n.hour>=(hour.value?+hour.value:LAST));}
+ function change(){day.setCustomValidity('');hours();sync();}
+ day.addEventListener('change',change);hour.addEventListener('change',change);
+ /* page left open: ask again if the chosen time has passed (runs before the form's own submit check) */
+ document.addEventListener('submit',function(){day.setCustomValidity(passed()?'This time has passed. Please choose another.':'');},true);
  hours();sync();
 })();
