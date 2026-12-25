@@ -134,6 +134,12 @@ header nav .tel{font-weight:400}
 @media(max-width:900px){.local{grid-template-columns:1fr}.local.tall .mapbox .map{max-height:440px}}
 
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,48px);margin:clamp(32px,4vw,52px) 0 0;padding:0;list-style:none;counter-reset:s}
+.press{background:var(--ink);color:var(--ivory);text-align:center}
+.press .plab{font:400 12.5px/1.4 Inter,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--champ)}
+.press figure{margin:clamp(28px,4vw,44px) 0 0}
+.press blockquote{margin:0;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;font-size:clamp(26px,3.4vw,42px);line-height:1.3}
+.press figcaption{margin-top:28px;font-size:14px;letter-spacing:.04em;color:#cfc8bc}
+.press figcaption a{color:inherit;border-bottom:1px solid #5a544c}
 .steps li{border-top:1px solid var(--ink);padding-top:20px;counter-increment:s}
 .steps li:before{content:counter(s);display:block;font-family:"Cormorant Garamond",serif;font-size:44px;line-height:1;color:var(--champ);margin-bottom:12px}
 .steps h3{font-size:26px}
@@ -302,6 +308,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
     <li><h3>Speak directly with Guy</h3><p>Guy calls you himself to check availability and hear about your day.</p></li>
     <li><h3>Plan your chuppah music</h3><p>Together you choose the songs and the moments, and Guy coordinates with your planner, band or DJ.</p></li>
    </ol>
+  </div>
+ </section>
+
+ <section class="press" aria-labelledby="ph">
+  <div class="wrap narrow">
+   <h2 id="ph" class="plab">A Long Island bride, in her words</h2>
+   <figure>
+    <blockquote>&ldquo;&hellip;the extraordinary Israeli singer, Guy Goresh, flew in from Los Angeles to perform a series of Hebrew ballads while I walked down the aisle and throughout the ceremony as we stood under the Chuppah with our families.&rdquo;</blockquote>
+    <figcaption>Laurel, bride &middot; The Muttontown Club, Long Island &middot; <a href="https://www.smashingtheglass.com/laurel-and-jack-the-muttontown-club-long-island-new-york-usa/" rel="noopener">As told to Smashing The Glass</a></figcaption>
+   </figure>
   </div>
  </section>
 
